@@ -1,0 +1,6 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py. 'display' entries are whole-line formulas; 'inline' entries are replaced inside sentences, longest first.",
+  "display": {
+    "federal funds rate = neutral real rate + inflation + 0.5 × (inflation − 2) + 0.5 × output gap": "\\text{federal funds rate} = \\text{neutral real rate} + \\text{inflation} + 0.5 \\times (\\text{inflation} - 2) + 0.5 \\times \\text{output gap}"
+  }
+}

@@ -1,0 +1,20 @@
+# Build environment for the online textbook, figures, and data pulls.
+# Create:  conda env create -f site/environment.yml
+# Update:  conda env update -f site/environment.yml --prune
+name: mb-book
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - quarto
+  - pandas
+  - numpy
+  - requests
+  - pyyaml
+  - plotly
+  - matplotlib
+  - openpyxl
+  - jupyter
+  - ipykernel
+  - nbformat
+  - nbclient

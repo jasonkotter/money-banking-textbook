@@ -1,0 +1,337 @@
+# Series registry: every data series the book, slides, and games use.
+# Each FRED ID below was checked against the no-key CSV endpoint on 2026-10-18
+# (span and latest value recorded at that time). fetch_data.py reads this file.
+#
+# FRED no-key CSV:  https://fred.stlouisfed.org/graph/fredgraph.csv?id=ID[,ID2,...]
+#   - No API key needed; pandas.read_csv(url) works directly (good for students).
+#   - The cosd= start-date parameter is not reliable for multi-series requests;
+#     filter dates in pandas instead.
+# FRED API (api.stlouisfed.org) requires a free key; not needed for anything here.
+
+fred:
+  # ch01 / ch03 — output and growth
+  GDP:              {chapters: [1, 3], desc: "Nominal GDP, $bn SAAR, quarterly", span: "1947Q1-2026Q2"}
+  GDPC1:            {chapters: [3, 2], desc: "Real GDP, chained 2017 $bn, quarterly", span: "1947Q1-2026Q2"}
+  A939RX0Q048SBEA:  {chapters: [1, 3], desc: "Real GDP per capita, chained 2017 $", span: "1947Q1-2026Q2"}
+  POPTHM:           {chapters: [3], desc: "Population, thousands, monthly (lecture used POP; POPTHM is the current monthly series)", span: "1959-01 to 2026-08"}
+  USREC:            {chapters: [3, 10], desc: "NBER recession indicator (for chart shading)", span: "1854-2026"}
+
+  # ch02 — money and inflation
+  M1SL:             {chapters: [2], desc: "M1, $bn SA, monthly"}
+  M2SL:             {chapters: [2, 5], desc: "M2, $bn SA, monthly"}
+  M2V:              {chapters: [2], desc: "Velocity of M2, quarterly"}
+  CPIAUCSL:         {chapters: [2, 3], desc: "CPI-U all items, SA index"}
+  CPILFESL:         {chapters: [2, 3], desc: "Core CPI (ex food & energy), SA index"}
+  PCEPI:            {chapters: [2, 3, 11], desc: "PCE price index"}
+  PCEPILFE:         {chapters: [2, 3, 11], desc: "Core PCE price index"}
+  CPIENGSL:         {chapters: [2], desc: "CPI energy, SA index 1982-84=100; added 2026-10-18"}
+  CPIFABSL:         {chapters: [2], desc: "CPI food and beverages, SA index 1982-84=100"}
+  CUSR0000SAH1:     {chapters: [2], desc: "CPI shelter, SA index 1982-84=100"}
+  CUSR0000SASL2RS:  {chapters: [2], desc: "CPI services less rent of shelter, SA index Dec 1982=100"}
+
+  # ch03 — labor market
+  UNRATE:           {chapters: [3, 7, 11], desc: "Unemployment rate U-3, %"}
+  U4RATE:           {chapters: [3], desc: "U-4 (adds discouraged workers), %, from 1994"}
+  U6RATE:           {chapters: [3], desc: "U-6, %, from 1994"}
+  CIVPART:          {chapters: [3], desc: "Labor force participation rate, %"}
+  PAYEMS:           {chapters: [3, 7], desc: "Nonfarm payrolls, thousands; use first difference for monthly job gains"}
+  # ch03 — payrolls by industry (CES supersectors; video 03.4)
+  USCONS:           {chapters: [3], desc: "Construction payrolls, thousands"}
+  MANEMP:           {chapters: [3], desc: "Manufacturing payrolls, thousands"}
+  USMINE:           {chapters: [3], desc: "Mining and logging payrolls, thousands"}
+  USTPU:            {chapters: [3], desc: "Trade, transportation, and utilities payrolls, thousands"}
+  USINFO:           {chapters: [3], desc: "Information payrolls, thousands"}
+  USFIRE:           {chapters: [3], desc: "Financial activities payrolls, thousands"}
+  USPBS:            {chapters: [3], desc: "Professional and business services payrolls, thousands"}
+  USEHS:            {chapters: [3], desc: "Education and health services payrolls, thousands"}
+  USLAH:            {chapters: [3], desc: "Leisure and hospitality payrolls, thousands"}
+  USSERV:           {chapters: [3], desc: "Other services payrolls, thousands"}
+  USGOVT:           {chapters: [3], desc: "Government payrolls, thousands"}
+  USGOOD:           {chapters: [3], desc: "Goods-producing payrolls, thousands"}
+  SRVPRD:           {chapters: [3], desc: "Service-providing payrolls, thousands"}
+  CES6562000001:    {chapters: [3], desc: "Health care and social assistance payrolls, thousands"}
+  CES6054120001:    {chapters: [3], desc: "Accounting, tax prep, bookkeeping, payroll services, thousands"}
+
+  # ch04 — payments and crypto
+  CBBTCUSD:         {chapters: [4], desc: "Bitcoin price, Coinbase, USD, daily"}
+  DTWEXBGS:         {chapters: [4], desc: "Broad trade-weighted dollar index, daily (volatility comparison)"}
+
+  # ch05 — bank money creation (H.8 and reserves)
+  TOTLL:            {chapters: [5, 6, 7, 8], desc: "Loans and leases, all commercial banks, $bn, weekly (H.8)"}
+  DPSACBW027SBOG:   {chapters: [5], desc: "Deposits, all commercial banks, $bn, weekly (H.8)"}
+  BOGMBASE:         {chapters: [5, 11], desc: "Monetary base, $bn, monthly"}
+  TOTRESNS:         {chapters: [5, 11], desc: "Total reserves of depository institutions, $bn, monthly"}
+  TLAACBW027SBOG:   {chapters: [5, 8, 9], desc: "Total assets, all commercial banks, $bn SA, weekly (H.8); added 2026-10-18"}
+  TLBACBW027SBOG:   {chapters: [5, 9], desc: "Total liabilities, all commercial banks, $bn SA, weekly (H.8); assets minus liabilities = residual (equity proxy)"}
+  CASACBW027SBOG:   {chapters: [5], desc: "Cash assets, all commercial banks, $bn SA, weekly (H.8); lecture's aggregate reserve ratio = cash / deposits"}
+  SBCACBW027SBOG:   {chapters: [5, 8], desc: "Securities in bank credit, all commercial banks, $bn SA, weekly (H.8)"}
+  # ch08 — H.8 securities breakdown (all commercial banks, $bn SA, weekly); added 2026-10-19.
+  # Treasury and agency = TMBA (agency MBS) + TNMA (Treasury and agency debt); other = OMBA + ONMA.
+  TASACBW027SBOG:   {chapters: [8], desc: "Treasury and agency securities, all commercial banks, $bn SA, weekly (H.8)"}
+  TMBACBW027SBOG:   {chapters: [8], desc: "Treasury and agency securities: MBS (agency MBS), $bn SA, weekly (H.8)"}
+  TNMACBW027SBOG:   {chapters: [8], desc: "Treasury and agency securities: non-MBS, $bn SA, weekly (H.8)"}
+  OSEACBW027SBOG:   {chapters: [8], desc: "Other securities, all commercial banks, $bn SA, weekly (H.8)"}
+  OMBACBW027SBOG:   {chapters: [8], desc: "Other securities: MBS (private-label), $bn SA, weekly (H.8)"}
+  ONMACBW027SBOG:   {chapters: [8], desc: "Other securities: non-MBS (mostly municipal, some corporate), $bn SA, weekly (H.8)"}
+  CURRSL:           {chapters: [5], desc: "Currency component of M1 (currency held by the public), $bn SA, monthly"}
+  M2NS:             {chapters: [5], desc: "M2, $bn NSA, monthly; pairs with NSA BOGMBASE for the money multiplier"}
+  WRESBAL:          {chapters: [11], desc: "Reserve balances with Fed banks, $mn, weekly"}
+
+  # ch07 — bank credit risk (aggregate)
+  CORALACBN:        {chapters: [7], desc: "Charge-off rate, all loans, all banks, %, quarterly"}
+  DRALACBN:         {chapters: [7], desc: "Delinquency rate, all loans, all banks, %, quarterly"}
+  QBPLNTLNNTCGOFFR: {chapters: [7], desc: "FDIC QBP net charge-off rate, total loans, %, quarterly"}
+  # Charge-off rates by loan type, all commercial banks, SA, % annualized, quarterly;
+  # added 2026-10-19 for fig:ch07-chargeoffs-by-category-1
+  CORALACBS:        {chapters: [7], desc: "Charge-off rate, all loans and leases, SA"}
+  CORSFRMACBS:      {chapters: [7], desc: "Charge-off rate, single-family residential mortgages, SA"}
+  CORCREXFACBS:     {chapters: [7], desc: "Charge-off rate, commercial real estate excl. farmland, SA"}
+  CORBLACBS:        {chapters: [7], desc: "Charge-off rate, business (C&I) loans, SA"}
+  CORCACBS:         {chapters: [7], desc: "Charge-off rate, consumer loans, SA"}
+  CORCCACBS:        {chapters: [7], desc: "Charge-off rate, credit card loans, SA"}
+  # NOT USED: USNIM and EQTA (bank NIM, equity/assets) were discontinued on FRED in 2020.
+  #           Compute NIM and capital ratios from FDIC BankFind instead (see fdic below).
+
+  # ch08 / ch10 — rates, yield curve, spreads
+  DGS1MO:           {chapters: [10], desc: "1-month Treasury CMT yield, %, daily (yield-curve snapshot)"}
+  DGS3MO:           {chapters: [8, 10], desc: "3-month Treasury CMT yield, %, daily"}
+  DGS6MO:           {chapters: [10], desc: "6-month Treasury CMT yield, %, daily (yield-curve snapshot)"}
+  DGS1:             {chapters: [10], desc: "1-year Treasury CMT yield, %, daily (yield-curve snapshot)"}
+  DGS2:             {chapters: [8, 10], desc: "2-year Treasury CMT yield, %, daily"}
+  DGS5:             {chapters: [10], desc: "5-year Treasury CMT yield, %, daily (yield-curve snapshot)"}
+  DGS10:            {chapters: [8, 10], desc: "10-year Treasury CMT yield, %, daily"}
+  DGS20:            {chapters: [10], desc: "20-year Treasury CMT yield, %, daily (yield-curve snapshot)"}
+  DGS30:            {chapters: [8, 10], desc: "30-year Treasury CMT yield, %, daily"}
+  T10Y2Y:           {chapters: [10], desc: "10y minus 2y term spread, daily"}
+  T10Y3M:           {chapters: [10], desc: "10y minus 3m term spread, daily"}
+  T10YIE:           {chapters: [10, 2, 8], desc: "10-year breakeven inflation, daily"}
+  AAA:              {chapters: [10], desc: "Moody's Aaa corporate yield, monthly, from 1919"}
+  BAA:              {chapters: [10], desc: "Moody's Baa corporate yield, monthly, from 1919"}
+  DBAA:             {chapters: [10], desc: "Moody's Baa corporate yield, daily, from 1986 (the lecture's series; bonds of 20+ years)"}
+  BAA10Y:           {chapters: [10], desc: "Baa minus 10y Treasury credit spread, daily, from 1986 — primary long-history spread"}
+  BAMLH0A0HYM2:     {chapters: [10], desc: "ICE BofA high-yield OAS — FRED carries only the last ~3 years; recent-period charts only"}
+  BAMLC0A0CM:       {chapters: [10], desc: "ICE BofA investment-grade OAS — last ~3 years only on FRED"}
+
+  # ch11 — Fed policy and balance sheet
+  FEDFUNDS:         {chapters: [11], desc: "Effective fed funds rate, monthly"}
+  DFF:              {chapters: [11], desc: "Effective fed funds rate, daily"}
+  DFEDTARU:         {chapters: [11], desc: "Fed funds target range upper limit, daily, from 2008-12"}
+  DFEDTARL:         {chapters: [11], desc: "Fed funds target range lower limit, daily, from 2008-12"}
+  IORB:             {chapters: [11], desc: "Interest on reserve balances, from 2021-07"}
+  RRPONTSYAWARD:    {chapters: [11], desc: "ON RRP award rate, daily"}
+  RRPONTSYD:        {chapters: [11], desc: "ON RRP volume, $bn, daily"}
+  DPCREDIT:         {chapters: [11], desc: "Discount window primary credit rate, daily"}
+  WALCL:            {chapters: [11], desc: "Fed total assets, $mn, weekly (H.4.1)"}
+  TREAST:           {chapters: [11], desc: "Fed holdings of Treasuries, $mn, weekly"}
+  WSHOMCB:          {chapters: [11], desc: "Fed holdings of MBS, $mn, weekly"}
+  # added 2026-10-20 for the ch11 draft (balance-sheet liabilities, loans, money markets)
+  WCURCIR:          {chapters: [11], desc: "Currency in circulation (Federal Reserve notes and coin outside the Fed), $mn, weekly (H.4.1)"}
+  WTREGEN:          {chapters: [11], desc: "U.S. Treasury General Account at the Fed, $mn, weekly (H.4.1)"}
+  WLRRAL:           {chapters: [11], desc: "Reverse repurchase agreements (Fed liability), $mn, weekly (H.4.1)"}
+  WLCFLPCL:         {chapters: [11], desc: "Primary credit (discount window) loans, $mn, weekly (H.4.1)"}
+  WLCFLL:           {chapters: [11], desc: "Liquidity and credit facilities: loans, $mn, weekly (H.4.1)"}
+  RESPPLLOPNWW:     {chapters: [11], desc: "Earnings remittances due to the U.S. Treasury (negative = deferred asset), $mn, weekly (H.4.1)"}
+  # added 2026-12-01: H.4.1 Wednesday levels for the same-day QT bridge and balance sheet (RV-ch11-001, RV-ch11-508)
+  WRBWFRBL:         {chapters: [11], desc: "Reserve balances with Federal Reserve Banks, Wednesday level, $mn, weekly (H.4.1)"}
+  WDTGAL:           {chapters: [11], desc: "U.S. Treasury General Account, Wednesday level, $mn, weekly (H.4.1)"}
+  WLRRAOL:          {chapters: [11], desc: "Reverse repurchase agreements: others (ON RRP), Wednesday level, $mn, weekly (H.4.1)"}
+  WLRRAFOIAL:       {chapters: [11], desc: "Reverse repurchase agreements: foreign official and international accounts, Wednesday level, $mn, weekly (H.4.1)"}
+  WLAD:             {chapters: [11], desc: "Other liabilities and accrued dividends, Wednesday level, $mn, weekly (H.4.1)"}
+  WLTLECL:          {chapters: [11], desc: "Total liabilities, Wednesday level, $mn, weekly (H.4.1)"}
+  WLDLCL:           {chapters: [11], desc: "Deposits with F.R. Banks, other than reserve balances, Wednesday level, $mn, weekly (H.4.1)"}
+  WLODL:            {chapters: [11], desc: "Other deposits held by depository institutions, Wednesday level, $mn, weekly (H.4.1)"}
+  WDFOL:            {chapters: [11], desc: "Foreign official deposits, Wednesday level, $mn, weekly (H.4.1)"}
+  WLDACLC:          {chapters: [11], desc: "Deferred availability cash items, Wednesday level, $mn, weekly (H.4.1)"}
+  IOER:             {chapters: [11], desc: "Interest on excess reserves, 2008-10 to 2021-07 (replaced by IORB)"}
+  SOFR:             {chapters: [11], desc: "Secured Overnight Financing Rate, daily, from 2018-04"}
+  SOFRVOL:          {chapters: [11], desc: "SOFR volume, $bn, daily"}
+  EFFRVOL:          {chapters: [11], desc: "Effective fed funds volume, $bn, daily"}
+  EFFR:             {chapters: [11], desc: "Effective fed funds rate (NY Fed), daily"}
+  FPCPITOTLZGJPN:   {chapters: [11], desc: "Japan CPI inflation, annual %, World Bank (Japan deflation)"}
+  GGGDTAJPA188N:    {chapters: [11], desc: "Japan general government gross debt, % of GDP, annual, IMF"}
+  GGGDTAUSA188N:    {chapters: [11], desc: "U.S. general government gross debt, % of GDP, annual, IMF"}
+  WCTCL:            {chapters: [11], desc: "Fed total capital, $mn, weekly (H.4.1)"}
+  WLFN:             {chapters: [11], desc: "Federal Reserve notes, net of Federal Reserve Bank holdings, $mn, weekly (H.4.1)"}
+
+  # ch12 — judging the Fed; distributional outcomes (added 2026-10-21; titles checked via FRED API)
+  CPIAUCNS:         {chapters: [12], desc: "CPI-U all items, NSA, monthly from 1913 (1913 dollar's purchasing power; inflation after 1913)"}
+  M04051USM324NNBR: {chapters: [12], desc: "NBER Index of the General Price Level, 1913=100, monthly 1860-1939 (prices before 1913; not a CPI)"}
+  WFRBST01134:      {chapters: [12], desc: "Share of net worth held by the top 1%, %, quarterly from 1989Q3 (Distributional Financial Accounts)"}
+  LNS14000028:      {chapters: [12], desc: "Unemployment rate, 20+, White men, %"}
+  LNS14000029:      {chapters: [12], desc: "Unemployment rate, 20+, White women, %"}
+  LNS14000031:      {chapters: [12], desc: "Unemployment rate, 20+, Black or African American men, %, from 1972"}
+  LNS14000032:      {chapters: [12], desc: "Unemployment rate, 20+, Black or African American women, %, from 1972"}
+  LNS14000003:      {chapters: [12], desc: "Unemployment rate, 16+, White, %"}
+  LNS14000006:      {chapters: [12], desc: "Unemployment rate, 16+, Black or African American, %, from 1972"}
+  LEU0252881500Q:   {chapters: [12], desc: "Median usual weekly nominal earnings, full-time wage and salary workers 16+, $, quarterly"}
+  LEU0252883600Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, White, $"}
+  LEU0252884500Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Black or African American, $"}
+  LEU0252885400Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Hispanic or Latino, $"}
+  LEU0254468400Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Asian, $"}
+  LEU0252883900Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, White men, $"}
+  LEU0252884200Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, White women, $"}
+  LEU0252884800Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Black men, $"}
+  LEU0252885100Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Black women, $"}
+  LEU0252885700Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Hispanic men, $"}
+  LEU0252886000Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Hispanic women, $"}
+  LEU0254468500Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Asian men, $"}
+  LEU0254468600Q:   {chapters: [12], desc: "Median weekly earnings, full time, 16+, Asian women, $"}
+  LEU0254936700A:   {chapters: [12], desc: "Median weekly earnings, full time, bachelor's degree and higher, 25+, White, $, annual"}
+  LEU0254940700A:   {chapters: [12], desc: "Median weekly earnings, full time, bachelor's degree and higher, 25+, Black, $, annual"}
+  LEU0254879400A:   {chapters: [12], desc: "Median weekly earnings, full time, bachelor's degree and higher, 25+, Hispanic, $, annual"}
+  LEU0254891300A:   {chapters: [12], desc: "Median weekly earnings, full time, bachelor's degree and higher, 25+, Asian, $, annual"}
+  WFRBSB50215:      {chapters: [12], desc: "Share of net worth held by the bottom 50%, %, quarterly from 1989Q3 (Distributional Financial Accounts)"}
+
+  # Gap-analysis additions (D13), added 2026-10-22 once FRED was back; IDs and titles checked
+  # via the FRED API. Here ch12 means the new transmission chapter and ch13 exchange rates
+  # (D13); the block above still uses ch12 for the judging chapter (D13's Ch. 14).
+  # ch02 — optional velocity contrast
+  M1V:              {chapters: [2], desc: "Velocity of M1, quarterly (awkward after the May 2020 M1 redefinition)"}
+  # ch05 — bank counts (USNUM stops in 2020 and starts in 1984; the 1934-on count comes from FDIC summary, see fdic below)
+  USNUM:            {chapters: [5], desc: "Number of U.S. commercial banks, quarterly, 1984Q1-2020Q3 (DISCONTINUED)"}
+  # ch06 — H.8 loan mix (figures review proposal, V-ch06-003)
+  RELACBW027SBOG:   {chapters: [6], desc: "Real estate loans, all commercial banks, $bn SA, weekly (H.8)"}
+  CARACBW027SBOG:   {chapters: [6], desc: "Automobile loans, all commercial banks, $bn SA, weekly (H.8)"}
+  CCLACBW027SBOG:   {chapters: [6], desc: "Credit card and other revolving plans, all commercial banks, $bn SA, weekly (H.8)"}
+  # ch05 — video 05.1 S12 loan mix: consumer total (credit-card share) and C&I; added 2026-11-03
+  CLSACBW027SBOG:   {chapters: [5], desc: "Consumer loans, all commercial banks, $bn SA, weekly (H.8); credit cards / consumer = lecture's ~60%"}
+  TOTCI:            {chapters: [5], desc: "Commercial and industrial loans, all commercial banks, $bn SA, weekly (H.8)"}
+  # ch09 Worked Case — the crisis
+  ABCOMP:           {chapters: [9], desc: "Asset-backed commercial paper outstanding, $bn SA, weekly, from 2001"}
+  COMPOUT:          {chapters: [9], desc: "Commercial paper outstanding (all), $bn SA, weekly, from 2001"}
+  MORTGAGE30US:     {chapters: [9, 12], desc: "30-year fixed mortgage rate (Freddie Mac PMMS), %, weekly, from 1971"}
+  # ch10 — the stock market
+  NASDAQCOM:        {chapters: [10], desc: "NASDAQ Composite, index Feb 5 1971=100, daily, from 1971"}
+  SP500:            {chapters: [10, 12], desc: "S&P 500, index, daily; FRED carries only the last ten years (from 2016-10) under license"}
+  # ch11 — discount window, standing repo, QT, other central banks
+  WLCFLSCL:         {chapters: [11], desc: "Secondary credit loans, $mn, Wednesday level (H.4.1)"}
+  WLCFLSECL:        {chapters: [11], desc: "Seasonal credit loans, $mn, Wednesday level (H.4.1)"}
+  WORAL:            {chapters: [11, 13], desc: "Fed assets: repurchase agreements (all), $mn, Wednesday level (H.4.1)"}
+  RPONTTLD:         {chapters: [11], desc: "Overnight repo operations (standing repo facility), total securities purchased, $bn, daily"}
+  FPCPITOTLZGUSA:   {chapters: [11], desc: "U.S. CPI inflation, annual %, World Bank (comparison line for Japan; V-ch11-016)"}
+  ECBDFR:           {chapters: [11], desc: "ECB deposit facility rate, %, daily (optional Section 14 figure)"}
+  IRSTCI01JPM156N:  {chapters: [11], desc: "Japan call money/interbank rate, %, monthly, OECD (proxy for the BoJ policy rate; optional)"}
+  # ch12 — transmission (new chapter)
+  HOUST:            {chapters: [12], desc: "Housing starts, thousands SAAR, monthly"}
+  DRTSCILM:         {chapters: [12], desc: "SLOOS: net % of domestic banks tightening C&I standards, large and middle-market firms, quarterly"}
+  CSUSHPINSA:       {chapters: [12], desc: "S&P Cotality Case-Shiller U.S. National Home Price Index, NSA, Jan 2000=100, monthly"}
+  # ch13 — exchange rates (new chapter)
+  SWPT:             {chapters: [9, 13], desc: "Central bank liquidity swaps, $mn, Wednesday level (H.4.1)"}
+  H41RESPPALGTRFNWW: {chapters: [13], desc: "Repurchase agreements with foreign official accounts (FIMA repo), $mn, Wednesday level (H.4.1)"}
+  RTWEXBGS:         {chapters: [13], desc: "Real broad dollar index, Jan 2006=100, monthly"}
+  DEXUSEU:          {chapters: [13], desc: "U.S. dollars per euro, daily (quoted dollars per euro, unlike the others)"}
+  DEXJPUS:          {chapters: [13], desc: "Japanese yen per U.S. dollar, daily"}
+  DEXMXUS:          {chapters: [13], desc: "Mexican pesos per U.S. dollar, daily"}
+
+  # Pre-1934 banking history (ch05 bank counts, ch09 Sections 12-13); added 2026-10-22.
+  # NBER Macrohistory and Fed "Banking and Monetary Statistics, 1914-1941" series on FRED.
+  # FRED has no bank counts before 1914 and no suspension counts before 1893.
+  X02NOB:           {chapters: [5, 9], desc: "Number of banks in the U.S. (all banks), 1914-1941, Banking and Monetary Statistics"}
+  Q09064USQ469NNBR: {chapters: [9], desc: "Number of suspended banks, quarterly, 1893Q3-1924Q4, NBER Macrohistory"}
+  M09036USM155NNBR: {chapters: [9], desc: "Number of suspended banks, all banks, monthly, 1921-01 to 1933-02, NBER"}
+  M09037USM155NNBR: {chapters: [9], desc: "Number of suspended banks, Fed member banks, monthly, 1921-01 to 1933-02, NBER"}
+  M09038USM155NNBR: {chapters: [9], desc: "Number of suspended banks, nonmember banks, monthly, 1921-01 to 1933-02, NBER"}
+  M09039USM144NNBR: {chapters: [9], desc: "Deposits of suspended banks, all banks, monthly, 1921-01 to 1933-02, NBER"}
+  X14AICBS:         {chapters: [9], desc: "Suspensions among all incorporated commercial banks, annual, 1921-1941"}
+  X14NBS:           {chapters: [9], desc: "Suspensions among national banks, annual, 1921-1941"}
+  X14NICBS:         {chapters: [9], desc: "Suspensions among nonmember incorporated commercial banks, annual, 1921-1941"}
+  M0448AUSM323NNBR: {chapters: [9], desc: "Index of wholesale prices, variable group weights, monthly, 1850-1894, NBER"}
+
+  # Appendix C and the online dashboard (site/dashboard.qmd); added 2026-10-25. Every ID
+  # below was checked against the FRED API (series endpoint) on 2026-10-25.
+  MICH:             {chapters: [appC], desc: "University of Michigan median expected inflation, next 12 months, %, monthly"}
+  EXPINF1YR:        {chapters: [appC], desc: "Cleveland Fed model 1-year expected inflation, %, monthly"}
+  T5YIFR:           {chapters: [appC], desc: "5-year, 5-year forward breakeven inflation, %, daily"}
+  DFII10:           {chapters: [appC], desc: "10-year TIPS yield (real), %, daily"}
+  TRMMEANCPIM158SFRBCLE: {chapters: [appC], desc: "Cleveland Fed 16% trimmed-mean CPI, % change at annual rate (1-month), monthly"}
+  MEDCPIM158SFRBCLE: {chapters: [appC], desc: "Cleveland Fed median CPI, % change at annual rate (1-month), monthly"}
+  ECIALLCIV:        {chapters: [appC], desc: "Employment Cost Index, total compensation, all civilian, index, quarterly"}
+  FRBATLWGT3MMAUMHWGO: {chapters: [appC], desc: "Atlanta Fed Wage Growth Tracker, 3-month moving average of median wage growth, %, monthly"}
+  CES0500000003:    {chapters: [appC], desc: "Average hourly earnings, all employees, total private, $, monthly, from 2006"}
+  PRS85006112:      {chapters: [appC], desc: "Nonfarm business unit labor costs, % change at annual rate, quarterly"}
+  LNS12300060:      {chapters: [appC], desc: "Employment-population ratio, ages 25-54, %, monthly"}
+  ICSA:             {chapters: [appC], desc: "Initial unemployment insurance claims, SA, weekly"}
+  CCSA:             {chapters: [appC], desc: "Continued claims (insured unemployment), SA, weekly"}
+  JTSJOL:           {chapters: [appC], desc: "JOLTS job openings, thousands, monthly"}
+  JTSJOR:           {chapters: [appC], desc: "JOLTS job openings rate, %, monthly"}
+  JTSQUR:           {chapters: [appC], desc: "JOLTS quits rate, %, monthly"}
+  UNEMPLOY:         {chapters: [appC], desc: "Unemployment level, thousands, monthly (denominator for openings per unemployed worker)"}
+  SAHMREALTIME:     {chapters: [appC], desc: "Real-time Sahm rule recession indicator, percentage points, monthly"}
+  A191RL1Q225SBEA:  {chapters: [appC], desc: "Real GDP, % change at annual rate, quarterly"}
+  PB0000031Q225SBEA: {chapters: [appC], desc: "Real final sales to private domestic purchasers, % change at annual rate, quarterly"}
+  LB0000031Q020SBEA: {chapters: [appC], desc: "Real final sales to private domestic purchasers, $bn 2017, quarterly"}
+  PCEC96:           {chapters: [appC], desc: "Real personal consumption expenditures, chained 2017 $bn, monthly, from 2007"}
+  DSPIC96:          {chapters: [appC], desc: "Real disposable personal income, chained 2017 $bn, monthly"}
+  RRSFS:            {chapters: [appC], desc: "Advance real retail and food services sales, monthly"}
+  PERMIT:           {chapters: [appC], desc: "Building permits, thousands SAAR, monthly"}
+  NEWORDER:         {chapters: [appC], desc: "New orders, nondefense capital goods excluding aircraft (core capital goods), $mn, monthly"}
+  DRSDCILM:         {chapters: [appC], desc: "SLOOS: net % of banks reporting stronger C&I loan demand, large and middle-market firms, quarterly"}
+  DRTSCLCC:         {chapters: [appC], desc: "SLOOS: net % of banks tightening standards for credit card loans, quarterly"}
+  DRCCLACBS:        {chapters: [appC], desc: "Delinquency rate on credit card loans, all commercial banks, SA, %, quarterly"}
+  NFCI:             {chapters: [appC], desc: "Chicago Fed National Financial Conditions Index, weekly (positive = tighter than average)"}
+  VIXCLS:           {chapters: [appC], desc: "CBOE VIX, daily"}
+  DCOILBRENTEU:     {chapters: [appC], desc: "Brent crude oil price, $/barrel, daily"}
+  UMCSENT:          {chapters: [appC], desc: "University of Michigan consumer sentiment, index, monthly"}
+  FEDTARMDLR:       {chapters: [appC], desc: "FOMC SEP median longer-run fed funds rate, %, per SEP release"}
+  UNRATEMDLR:       {chapters: [appC], desc: "FOMC SEP median longer-run unemployment rate, %, per SEP release"}
+  PCETRIM12M159SFRBDAL: {chapters: [appC], desc: "Dallas Fed trimmed-mean PCE inflation, 12-month, %, monthly"}
+
+# FDIC BankFind Suite API — public, no key. Verified 2026-10-18: /institutions (filter by
+# state, active) and /financials (filter CERT:<n>, fields REPDTE,ASSET,DEP,NIMY,...).
+# Since 2026-10-19 the old host banks.data.fdic.gov/api redirects (301) to
+# api.fdic.gov/banks. Used in ch07, ch09, and the community-bank project; existing code
+# in Project/bank_report_data.py. fetch_bankfind.py reads this section.
+fdic:
+  base_url: "https://api.fdic.gov/banks"
+  endpoints: [institutions, financials, failures, summary]  # summary added 2026-10-22 for ch05 bank counts
+  start: "20191231"
+  banks:
+    2270:  {name: "Zions Bancorporation, N.A.", role: "ch07 public-bank worked example (Dec 2024); ch09 interest-rate and liquidity example (Jun 2026)"}
+    17159: {name: "Bank of Utah", role: "ch07/ch09 community-bank worked example"}
+    # ch07 hand-built peer group for Bank of Utah: Utah and Idaho commercial banks,
+    # $2-5B in assets, real-estate-led lending (chosen 2026-10-19; author to confirm).
+    17964: {name: "State Bank of Southern Utah", role: "ch07 peer (Cedar City, UT)"}
+    22134: {name: "Cache Valley Bank", role: "ch07 peer (Logan, UT)"}
+    20164: {name: "SunWest Bank", role: "ch07 peer (Sandy, UT)"}
+    11666: {name: "D. L. Evans Bank", role: "ch07 peer (Burley, ID)"}
+    18059: {name: "The Bank of Commerce", role: "ch07 peer (Ammon, ID)"}
+    # ch07 Section 12 contrast: Utah banks in the same size band with other business models
+    34519: {name: "Merrick Bank", role: "ch07 same-band contrast (credit cards; South Jordan, UT)"}
+    57056: {name: "Celtic Bank", role: "ch07 same-band contrast (business loans; Salt Lake City, UT)"}
+    # ch08 case study: failed 2023-03-10, so its last call report is 2022-12-31.
+    24735: {name: "Silicon Valley Bank", role: "ch08 AFS/HTM case study (failed March 2023)"}
+  fields: [ASSET, EQ, DEP, LNLSGR, LNATRES, NCLNLS, P3LNLS, P9LNLS, NALNLS, DRLNLS, CRLNLS,
+           NTLNLS, NCLNLSR, NTLNLSR, LNATRESR, LNRESNCR, ROA, ROE, LNRE, LNRERES, LNRENRES,
+           LNRECONS, LNCI, LNCON, LNCRCD, LNAG, LNMUNI, LS, NIMY, ROAPTX,
+           # ch08: securities at book and fair value, and uninsured deposits
+           SC, SCHA, SCHF, SCAA, SCAF, DEPUNA,
+           # ch09: margin and efficiency inputs, liquidity, insured deposits, capital
+           INTINC, EINTEXP, NIM, ERNAST, NONII, NONIX, EEFFR, LNLSDEPR, CHBAL, SCUS, SCUST,
+           FREPO, FREPP, OTHBRF, BRO, COREDEP, DEPINS, ESTINS, RBCT1J, RBCT2, RBC, RWAJT,
+           RBC1AAJ, IDT1CER, RBCRWAJ, CBLRIND,
+           # ch09: one-year repricing gap (call report RC-B, RC-C, RC-E maturity buckets)
+           LNRS3LES, LNRS3T12, LNOT3LES, LNOT3T12, SCNM3LES, SCNM3T12, SCPT3LES, SCPT3T12,
+           NTRTIME, CD3LES, CD3T12, CD3LESS, CD3T12S, OTBOT1L, OTBFH1L, ASSTLT, ASSTLTR]
+  band_ratios: [NCLNLSR, NTLNLSR, LNATRESR, LNRESNCR, NIMY, ROAPTX, ROA, ROE,
+                EEFFR, LNLSDEPR, ESTINS, RBC1AAJ, IDT1CER, RBCRWAJ, ASSTLTR]
+  # ch09: raw fields carried in the band panel (bands/<band>_banks.csv) so derived ratios
+  # (cash assets / assets, uninsured share, CD share, repricing gap) can be computed per bank;
+  # no median is taken of these dollar fields.
+  band_fields: [DEP, DEPINS, CHBAL, SCUS, NTRTIME, BRO, RBCT1J, SCHA, SCHF,
+                LNRS3LES, LNRS3T12, LNOT3LES, LNOT3T12, SCNM3LES, SCNM3T12, SCPT3LES, SCPT3T12,
+                FREPO, FREPP, CD3LES, CD3T12, CD3LESS, CD3T12S, OTBOT1L, OTBFH1L]
+  size_bands:
+    # Same asset cutoffs as the UBPR's size-based peer groups; the UBPR's own peer
+    # statistics are computed differently, so label these as our computation.
+    band_3b_10b: {min_assets_thousands: 3000000, max_assets_thousands: 10000000,
+                  desc: "Insured commercial banks with $3-10B in total assets"}
+
+# BLS Public API v2 — works without a key (lower daily limits); verified with LNS14000000.
+# Use only for series FRED does not carry (e.g., payrolls by detailed industry).
+bls:
+  base_url: "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+
+# NY Fed Markets API — public, no key; verified /api/rates/unsecured/effr/last/1.json.
+# Gives EFFR with percentiles and volume (ch11 fed funds market).
+nyfed:
+  base_url: "https://markets.newyorkfed.org/api"

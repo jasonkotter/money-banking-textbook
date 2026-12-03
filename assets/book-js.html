@@ -1,0 +1,302 @@
+<script>
+/* Book template behavior (included on every page by _quarto.yml; styles in styles.scss).
+   1. Section numbers in headings ("5.3") get their own color.
+   2. Figures (.mbfig, written by tools/md_to_qmd.py): the bold "Figure N.N. Title." moves above
+      the figure as a label and headline (with the .fig-sub subtitle under it), the "Source:"
+      sentence becomes a footer line.
+   3. Tables: the caption gets the same label-and-headline header; number columns align right.
+   4. Narrow charts (phones, narrow windows): legend under the plot, fewer ticks, smaller type,
+      no range slider. The original settings come back when the chart widens again.
+   5. Printing: charts redraw at the printed width without range buttons (print styles in styles.scss). */
+(function () {
+  "use strict";
+
+  function sectionNumbers() {
+    document.querySelectorAll("main h2").forEach(function (h) {
+      var t = h.firstChild;
+      if (!t || t.nodeType !== 3) return;
+      var m = t.nodeValue.match(/^(\s*(?:\d+|[A-Z])\.\d+)\s+/);
+      if (!m) return;
+      var span = document.createElement("span");
+      span.className = "sec-num";
+      span.textContent = m[1].trim();
+      t.nodeValue = t.nodeValue.slice(m[0].length);
+      h.insertBefore(document.createTextNode(" "), t);
+      h.insertBefore(span, h.firstChild);
+    });
+  }
+
+  /* Quarto writes an appendix title as one string ("Appendix A — Using FRED"); split it into the
+     same label + title spans a chapter gets, so it takes the "APPENDIX A" label style. */
+  function appendixClass() {
+    var s = document.querySelector("#title-block-header h1.title .quarto-section-identifier");
+    var m = s && !s.querySelector(".chapter-number") && s.textContent.match(/^Appendix ([A-Z])\s+—\s+(.+)$/);
+    if (!m) return;
+    s.innerHTML = "";
+    var n = document.createElement("span"), t = document.createElement("span");
+    n.className = "chapter-number"; n.textContent = m[1];
+    t.className = "chapter-title"; t.textContent = m[2];
+    s.appendChild(n); s.appendChild(t);
+    document.body.classList.add("mb-appendix");
+  }
+
+  var SOURCE = /(^|[.)]\s+)((?:Sources?|Data|Images?|Photos?):\s)/;
+
+  /* A caption is either one <p class="fig-caption"> or a <div class="fig-caption"> of <p>s. */
+  function paras(cap) {
+    var ps = cap.querySelectorAll(":scope > p");
+    return ps.length ? Array.prototype.slice.call(ps) : [cap];
+  }
+
+  function splitSource(capEl) {
+    var cap = paras(capEl).pop();
+    if (cap.querySelector(".fig-source")) return;
+    var nodes = cap.childNodes;
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var n = nodes[i];
+      if (n.nodeType !== 3) continue;
+      var m = n.nodeValue.match(SOURCE);
+      if (!m) continue;
+      var at = m.index + m[1].length;
+      var rest = n.splitText(at);
+      var span = document.createElement("span");
+      span.className = "fig-source";
+      cap.insertBefore(span, rest);
+      while (span.nextSibling) span.appendChild(span.nextSibling);
+      n.nodeValue = n.nodeValue.replace(/\s+$/, "");
+      return;
+    }
+  }
+
+  function figures() {
+    document.querySelectorAll(".fig-caption").forEach(splitSource);
+    document.querySelectorAll(".mbfig").forEach(function (fig) {
+      var caps = fig.querySelectorAll(".fig-caption");
+      if (caps.length === 1) {
+        var box = caps[0], cap = paras(box)[0], b = cap.firstElementChild;
+        var lead = cap.firstChild && cap.firstChild.nodeType === 3 ? cap.firstChild.nodeValue.trim() : "";
+        if (b && /^(B|STRONG)$/.test(b.tagName) && !lead && /^(Figure|Table)\s/.test(b.textContent)) {
+          /* "Figure 2.3. Money surged." becomes a small "Figure 2.3" label over the headline;
+             a [subtitle]{.fig-sub} in the caption (the measure and its units) goes under it. */
+          var title = document.createElement("div");
+          title.className = "fig-title";
+          var parts = b.innerHTML.match(/^((?:Figure|Table)\s+[\w.]*\w)\.\s*([\s\S]*)$/);
+          if (parts) {
+            var head = parts[2].replace(/\.\s*$/, "");
+            title.innerHTML = '<span class="fig-num">' + parts[1] + "</span>" +
+              (head ? '<span class="fig-head">' + head + "</span>" : "");
+          } else {
+            title.innerHTML = b.innerHTML;
+          }
+          var sub = box.querySelector(".fig-sub");
+          if (sub) title.appendChild(sub);
+          b.remove();
+          if (cap.firstChild && cap.firstChild.nodeType === 3)
+            cap.firstChild.nodeValue = cap.firstChild.nodeValue.replace(/^\s+/, "");
+          if (!cap.textContent.trim()) cap.remove();
+          if (!box.textContent.trim()) box.remove();
+          fig.insertBefore(title, fig.firstChild);
+        }
+      }
+    });
+  }
+
+  /* ---- tables ------------------------------------------------------------------- */
+  /* Caption "Table 7.1. Title. Note." becomes a label, a headline, and the note, styled like a
+     figure header. A column whose cells are mostly numbers ($1.2, 4.5%, (0.3), 12 bp) is marked
+     .num so it aligns right; columns with an explicit alignment in the Markdown keep it. */
+  var NUMBER = /^[\s$€£¥+\-−–(]*\d[\d,.]*\s*(%|bp|x|percent|trillion|billion|million)?\)?\s*$/i;
+
+  function tables() {
+    document.querySelectorAll("main table").forEach(function (t) {
+      if (t.closest(".tacct, .ubpr, .dtable") || t.classList.contains("dtable")) return;
+      var cap = t.querySelector(":scope > caption"), b = cap && cap.firstElementChild;
+      if (b && /^(B|STRONG)$/.test(b.tagName)) {
+        var m = b.innerHTML.match(/^(Table\s+[\w.]*\w)\.\s*([\s\S]*)$/);
+        if (m) {
+          var num = document.createElement("span"), head = document.createElement("span");
+          num.className = "fig-num"; num.innerHTML = m[1];
+          head.className = "fig-head"; head.innerHTML = m[2].replace(/\.\s*$/, "");
+          cap.insertBefore(num, b); cap.insertBefore(head, b); b.remove();
+          cap.classList.add("mb-cap");
+        }
+      }
+      var rows = Array.prototype.slice.call(t.querySelectorAll(":scope > tbody > tr"));
+      if (!rows.length) return;
+      var cols = rows[0].children.length;
+      for (var c = 1; c < cols; c++) {   /* the first column holds row labels */
+        var cells = rows.map(function (r) { return r.children[c]; }).filter(Boolean);
+        var filled = cells.filter(function (td) { return td.textContent.trim() && !/^[–—-]$/.test(td.textContent.trim()); });
+        if (!filled.length || cells.some(function (td) { return td.style.textAlign; })) continue;
+        var nums = filled.filter(function (td) { return NUMBER.test(td.textContent); }).length;
+        if (nums / filled.length < 0.75) continue;
+        cells.forEach(function (td) { td.classList.add("num"); });
+        var th = t.querySelector(":scope > thead > tr:last-child > :nth-child(" + (c + 1) + ")");
+        if (th && !th.style.textAlign) th.classList.add("num");
+      }
+    });
+  }
+
+  /* Keep wide tables inside the page, with a readable caption and a fixed row label.
+     Desktop captions and table formatting are unchanged. The real caption stays in
+     the table for assistive technology; the phone copy is visual only. */
+  function scrollableTables() {
+    var serial = 0;
+    document.querySelectorAll("main table").forEach(function (table) {
+      if (table.closest(".tacct, .mb-table-scroll")) return;
+      var shell = document.createElement("div"), scroll = document.createElement("div");
+      shell.className = "mb-table-shell";
+      scroll.className = "mb-table-scroll";
+      table.before(shell);
+      shell.appendChild(scroll);
+      scroll.appendChild(table);
+      var caption = table.querySelector(":scope > caption");
+      if (caption) {
+        var copy = document.createElement("div");
+        copy.className = "mb-table-caption" + (caption.classList.contains("mb-cap") ? " mb-cap" : "");
+        copy.innerHTML = caption.innerHTML;
+        copy.setAttribute("aria-hidden", "true");
+        copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+        shell.insertBefore(copy, scroll);
+      }
+      var cue = document.createElement("div");
+      cue.className = "mb-table-cue";
+      cue.id = "mb-table-cue-" + (++serial);
+      cue.textContent = "Swipe or scroll to compare all columns";
+      shell.insertBefore(cue, scroll);
+      function measure() {
+        // Measure without the mobile minimum first so widening the window restores the table.
+        shell.classList.remove("is-wide");
+        var wide = table.scrollWidth > scroll.clientWidth + 1;
+        shell.classList.toggle("is-wide", wide);
+        if (wide) {
+          scroll.tabIndex = 0;
+          scroll.setAttribute("role", "region");
+          scroll.setAttribute("aria-label", (caption ? caption.textContent.trim() : "Comparison table") + ", horizontally scrollable");
+        } else {
+          scroll.removeAttribute("tabindex");
+          scroll.removeAttribute("role");
+          scroll.removeAttribute("aria-label");
+        }
+      }
+      new ResizeObserver(measure).observe(shell);
+      measure();
+    });
+  }
+
+  /* ---- Plotly on phones ---------------------------------------------------------- */
+  var NARROW = 700;   /* chart width in px below which the narrow layout applies */
+
+  function phoneLayout(gd) {
+    var L = gd.layout || {}, upd = {};
+    var legendTraces = (gd.data || []).filter(function (t) { return t.showlegend !== false && t.name; });
+    if (L.showlegend !== false && legendTraces.length > 1) {
+      upd.legend = { orientation: "h", x: 0, xanchor: "left", y: -0.14, yanchor: "top", font: { size: 12 } };
+    }
+    var base = (L.font && L.font.size) || 14;
+    upd["font.size"] = Math.min(base, 12);
+    Object.keys(gd._fullLayout || {}).forEach(function (k) {
+      if (!/^[xy]axis\d*$/.test(k)) return;
+      upd[k + ".tickfont.size"] = 11;
+      upd[k + ".title.font.size"] = 12;
+      if (k[0] === "x") {
+        upd[k + ".nticks"] = 5;
+        if (gd._fullLayout[k].rangeslider && gd._fullLayout[k].rangeslider.visible)
+          upd[k + ".rangeslider.visible"] = false;
+      }
+    });
+    (L.annotations || []).forEach(function (a, i) {
+      var s = (a.font && a.font.size) || base;
+      upd["annotations[" + i + "].font.size"] = Math.min(s, 11);
+    });
+    return upd;
+  }
+
+  function snapshot(gd, keys) {
+    var orig = {};
+    keys.forEach(function (k) {
+      var v = k.split(/\.|\[|\]\.?/).filter(Boolean).reduce(function (o, p) {
+        return o == null ? undefined : o[p];
+      }, gd.layout);
+      orig[k] = v === undefined ? null : JSON.parse(JSON.stringify(v));
+    });
+    return orig;
+  }
+
+  function adapt() {
+    if (!window.Plotly) return;
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+      if (!gd._fullLayout || gd.closest(".qsec, .dash-hero")) return;   /* the dashboard lays out its own charts */
+      var narrow = gd.offsetWidth < NARROW;
+      if (narrow && !gd._mbOrig) {
+        var upd = phoneLayout(gd);
+        gd._mbOrig = snapshot(gd, Object.keys(upd));
+        Plotly.relayout(gd, upd);
+      } else if (!narrow && gd._mbOrig) {
+        var back = gd._mbOrig;
+        gd._mbOrig = null;
+        Plotly.relayout(gd, back);
+      }
+    });
+  }
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  /* ---- Plotly in print ----------------------------------------------------------- */
+  /* Printing doesn't resize charts, so they would keep their screen width. Before printing,
+     each chart is redrawn at the printed column's width with no range buttons or slider;
+     after printing, its screen settings come back. */
+  var PRINT_WIDTH = 680;   /* letter page minus the @page margins in styles.scss, in CSS px */
+
+  function beforePrint() {
+    document.querySelectorAll("details.chapter-goals:not([open])").forEach(function (goals) {
+      goals.dataset.mbPrintOpen = "true";
+      goals.open = true;
+    });
+    if (!window.Plotly) return;
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+      if (!gd._fullLayout || gd._mbPrint) return;
+      var upd = { width: Math.min(PRINT_WIDTH, gd._fullLayout.width || PRINT_WIDTH) };
+      Object.keys(gd._fullLayout).forEach(function (k) {
+        if (!/^xaxis\d*$/.test(k)) return;
+        if (gd._fullLayout[k].rangeslider && gd._fullLayout[k].rangeslider.visible) upd[k + ".rangeslider.visible"] = false;
+        if (gd._fullLayout[k].rangeselector && gd._fullLayout[k].rangeselector.visible) upd[k + ".rangeselector.visible"] = false;
+      });
+      gd._mbPrint = snapshot(gd, Object.keys(upd));
+      Plotly.relayout(gd, upd);
+    });
+  }
+
+  function afterPrint() {
+    document.querySelectorAll("details[data-mb-print-open]").forEach(function (goals) {
+      goals.open = false;
+      delete goals.dataset.mbPrintOpen;
+    });
+    if (!window.Plotly) return;
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+      if (!gd._mbPrint) return;
+      var back = gd._mbPrint;
+      gd._mbPrint = null;
+      Plotly.relayout(gd, back);
+    });
+  }
+
+  ready(function () {
+    sectionNumbers();
+    appendixClass();
+    figures();
+    tables();
+    scrollableTables();
+  });
+  window.addEventListener("load", adapt);
+  var timer;
+  window.addEventListener("resize", function () {
+    if (window.matchMedia("print").matches) return;
+    clearTimeout(timer); timer = setTimeout(adapt, 200);
+  });
+  window.addEventListener("beforeprint", beforePrint);
+  window.addEventListener("afterprint", afterPrint);
+})();
+</script>

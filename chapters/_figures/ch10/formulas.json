@@ -1,0 +1,17 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py. A display key containing `\\n` matches consecutive formula lines.",
+  "display": {
+    "yield = risk-free real rate + expected inflation premium(N) + interest-rate piece(N) + liquidity premium + default premium": "\\begin{aligned}\\text{yield} = {} & \\text{risk-free real rate} + \\text{expected inflation premium}(N) + \\text{interest-rate piece}(N) \\\\ & + \\text{liquidity premium} + \\text{default premium}\\end{aligned}",
+    "credit spread = yield(10-year corporate bond) − yield(10-year Treasury)": "\\text{credit spread} = \\text{yield}(\\text{10-year corporate bond}) - \\text{yield}(\\text{10-year Treasury})",
+    "  [risk-free real rate + expected inflation premium(10) + interest-rate piece(10) + liquidity premium(corporate) + default premium(corporate)]`\n`− [risk-free real rate + expected inflation premium(10) + interest-rate piece(10) + liquidity premium(Treasury) + default premium(Treasury)]": "\\begin{aligned} & [\\text{risk-free real rate} + \\text{expected inflation premium}(10) + \\text{interest-rate piece}(10) \\\\ & \\quad + \\text{liquidity premium}(\\text{corporate}) + \\text{default premium}(\\text{corporate})] \\\\ - & [\\text{risk-free real rate} + \\text{expected inflation premium}(10) + \\text{interest-rate piece}(10) \\\\ & \\quad + \\text{liquidity premium}(\\text{Treasury}) + \\text{default premium}(\\text{Treasury})] \\end{aligned}",
+    "credit spread = liquidity premium(corporate) + default premium(corporate)": "\\text{credit spread} = \\text{liquidity premium}(\\text{corporate}) + \\text{default premium}(\\text{corporate})",
+    "Baa credit spread = DBAA − DGS10": "\\text{Baa credit spread} = \\texttt{DBAA} - \\texttt{DGS10}",
+    "term spread = yield(10-year Treasury) − yield(2-year Treasury)": "\\text{term spread} = \\text{yield}(\\text{10-year Treasury}) - \\text{yield}(\\text{2-year Treasury})",
+    "  [risk-free real rate + expected inflation premium(10) + interest-rate piece(10)]`\n`− [risk-free real rate + expected inflation premium(2) + interest-rate piece(2)]`\n`= Δ expected inflation premium + Δ interest-rate piece": "\\begin{aligned} & [\\text{risk-free real rate} + \\text{expected inflation premium}(10) + \\text{interest-rate piece}(10)] \\\\ - & [\\text{risk-free real rate} + \\text{expected inflation premium}(2) + \\text{interest-rate piece}(2)] \\\\ = {} & \\Delta\\,\\text{expected inflation premium} + \\Delta\\,\\text{interest-rate piece} \\end{aligned}",
+    "stock price = dividend next year / (required return − dividend growth rate)": "\\text{stock price} = \\frac{\\text{dividend next year}}{\\text{required return} - \\text{dividend growth rate}}"
+  },
+  "inline": {
+    "Δ": "\\Delta",
+    "N": "N"
+  }
+}

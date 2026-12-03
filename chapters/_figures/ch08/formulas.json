@@ -1,0 +1,13 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py.",
+  "display": {
+    "P = 2.50 / (1 + y/2) + 2.50 / (1 + y/2)^2 + 2.50 / (1 + y/2)^3 + 102.50 / (1 + y/2)^4": "P = \\frac{2.50}{1 + y/2} + \\frac{2.50}{(1 + y/2)^2} + \\frac{2.50}{(1 + y/2)^3} + \\frac{102.50}{(1 + y/2)^4}",
+    "P = C / (1 + y/2) + C / (1 + y/2)^2 + ... + C / (1 + y/2)^(2N) + F / (1 + y/2)^(2N)": "P = \\frac{C}{1 + y/2} + \\frac{C}{(1 + y/2)^2} + \\cdots + \\frac{C}{(1 + y/2)^{2N}} + \\frac{F}{(1 + y/2)^{2N}}",
+    "96.78 = 1.75 / (1 + y/2) + 1.75 / (1 + y/2)^2 + ... + 1.75 / (1 + y/2)^6 + 100 / (1 + y/2)^6": "96.78 = \\frac{1.75}{1 + y/2} + \\frac{1.75}{(1 + y/2)^2} + \\cdots + \\frac{1.75}{(1 + y/2)^6} + \\frac{100}{(1 + y/2)^6}",
+    "nominal interest rate ≈ real interest rate + expected inflation": "\\text{nominal interest rate} \\approx \\text{real interest rate} + \\text{expected inflation}",
+    "leverage ratio = equity capital / total assets": "\\text{leverage ratio} = \\frac{\\text{equity capital}}{\\text{total assets}}"
+  },
+  "inline": {
+    "P": "P", "C": "C", "F": "F", "N": "N", "y": "y"
+  }
+}

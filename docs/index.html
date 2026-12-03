@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason Kotter">
+
+<title>Money, Banking, and the Macroeconomy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/ch01-why-money-matters.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ee215293e573e308d482b7097cc5a65b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>#title-block-header, main h1.unnumbered { display: none; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Preface</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Money, Banking, and the Macroeconomy</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch01-why-money-matters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why Money Matters</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch02-money-inflation-and-measurement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Money, Inflation, and the Quantity Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch03-reading-the-macroeconomy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Reading the Macroeconomy</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch04-payments-and-crypto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Payments, Bank Liabilities, and Crypto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch05-banks-create-money.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">How Banks Create Money</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch06-information-frictions-and-why-banks-exist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Adverse Selection, Moral Hazard, and Why Banks Exist</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch07-measuring-bank-credit-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">How to Measure Bank Credit Risk</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch08-bonds-and-interest-rate-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Bond Markets and Interest Rate Risk</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch09-bank-fragility-liquidity-and-capital.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Why Banks Are Fragile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch10-market-signals-credit-spreads-and-the-yield-curve.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">What Bond Markets Tell Us About Risk and Recession</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch11-central-banking-and-monetary-policy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Federal Reserve: Balance Sheet, Tools, and Mandate</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch12-how-monetary-policy-reaches-the-economy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">How Monetary Policy Reaches the Economy</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch13-exchange-rates-and-the-international-financial-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Exchange Rates and the International Financial System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch14-judging-the-fed-and-the-financial-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Judging the Fed and the Financial System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dashboard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Economy Dashboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/appA-using-fred.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Using FRED</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/appB-using-bankfind-and-the-ubpr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Using BankFind and the UBPR</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/appC-reading-the-economy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Reading the Economy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/appD-faith-and-stewardship.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Faith and Stewardship</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/appE-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Solutions to the Chapter Questions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Money, Banking, and the Macroeconomy</h1>
+<p class="subtitle lead">for Business Students</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason Kotter </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="preface" class="level1 unnumbered">
+<h1 class="unnumbered">Preface</h1>
+<header class="home-hero">
+  <div class="home-kicker">ACC 453 · Online textbook</div>
+  <h2 class="home-title anchored" data-anchor-id="preface">Money, Banking, and the Macroeconomy</h2>
+  <p class="home-sub">for Business Students · Jason Kotter</p>
+  <p class="home-lede">How money is created, why banks are fragile, and how the Federal Reserve
+  steers the economy, with interactive charts built from current data.</p>
+  <div class="home-actions">
+    <a class="btn-quiet" href="dashboard.html">Open the Economy Dashboard</a>
+  </div>
+</header>
+<nav class="print-toc" aria-label="Contents">
+<h2 class="unnumbered anchored">Contents</h2>
+<ol class="toc-list">
+<li class="toc-front"><span class="toc-n"></span><span class="toc-t">Preface</span></li>
+<li><span class="toc-n">1</span><span class="toc-t">Why Money Matters<span class="toc-sub">Money is valuable because it makes exchange easy, and easy exchange is what lets an economy specialize and build a financial system.</span></span></li>
+<li><span class="toc-n">2</span><span class="toc-t">Money, Inflation, and the Quantity Theory<span class="toc-sub">When money grows faster than the goods it buys, prices rise, and measuring that inflation well depends on which price index you read and how you read it.</span></span></li>
+<li><span class="toc-n">3</span><span class="toc-t">Reading the Macroeconomy<span class="toc-sub">GDP, inflation, unemployment, and payrolls are measurements with their own construction and blind spots, so reading them well means knowing how each is built.</span></span></li>
+<li><span class="toc-n">4</span><span class="toc-t">Payments, Bank Liabilities, and Crypto<span class="toc-sub">Paying with a deposit rewrites bank ledgers, and cryptocurrency is a different ledger design whose usefulness depends on the payment problem it is asked to solve.</span></span></li>
+<li><span class="toc-n">5</span><span class="toc-t">How Banks Create Money<span class="toc-sub">Most money is bank deposits, and banks create those deposits when they make loans.</span></span></li>
+<li><span class="toc-n">6</span><span class="toc-t">Adverse Selection, Moral Hazard, and Why Banks Exist<span class="toc-sub">Borrowers know more than lenders, which makes lending between strangers hard; banks exist largely because they can screen and monitor borrowers at lower cost.</span></span></li>
+<li><span class="toc-n">7</span><span class="toc-t">How to Measure Bank Credit Risk<span class="toc-sub">Four ratios from the call report measure the credit risk a bank carries, and each becomes informative only when compared with the bank's own history and its peers.</span></span></li>
+<li><span class="toc-n">8</span><span class="toc-t">Bond Markets and Interest Rate Risk<span class="toc-sub">Bond markets set long-term interest rates, and when those rates rise, the bonds a bank already holds lose value whether or not its accounting shows the loss.</span></span></li>
+<li><span class="toc-n">9</span><span class="toc-t">Why Banks Are Fragile<span class="toc-sub">Banks fund long, illiquid loans with deposits that can leave on demand, which makes them both useful and fragile and is why regulation requires them to hold capital.</span></span></li>
+<li><span class="toc-n">10</span><span class="toc-t">What Bond Markets Tell Us About Risk and Recession<span class="toc-sub">Comparing bond yields separates what markets expect: credit spreads price default risk and liquidity, and the slope of the yield curve reflects where rates are expected to go.</span></span></li>
+<li><span class="toc-n">11</span><span class="toc-t">The Federal Reserve: Balance Sheet, Tools, and Mandate<span class="toc-sub">The Fed has a mandate for maximum employment and stable prices, and it pursues both mainly by steering one overnight interest rate.</span></span></li>
+<li><span class="toc-n">12</span><span class="toc-t">How Monetary Policy Reaches the Economy<span class="toc-sub">The Fed sets one overnight rate, but monetary policy works mainly by changing how much households and firms want to spend.</span></span></li>
+<li><span class="toc-n">13</span><span class="toc-t">Exchange Rates and the International Financial System<span class="toc-sub">Over long periods exchange rates follow relative inflation; over shorter ones they move with expected returns, risk, and the world's demand for dollars.</span></span></li>
+<li><span class="toc-n">14</span><span class="toc-t">Judging the Fed and the Financial System<span class="toc-sub">Independence helps the Fed commit to stable prices; judging it, and the financial system it oversees, means comparing its record with a realistic alternative and asking how outcomes differ across groups.</span></span></li>
+</ol>
+<h3 class="anchored">Appendices</h3>
+<ol class="toc-list">
+<li class="toc-front"><span class="toc-n"></span><span class="toc-t">Economy Dashboard<span class="toc-sub">Online only: the indicators the Fed watches, updated with each rebuild.</span></span></li>
+<li><span class="toc-n">A</span><span class="toc-t">Using FRED</span></li>
+<li><span class="toc-n">B</span><span class="toc-t">Using BankFind and the UBPR</span></li>
+<li><span class="toc-n">C</span><span class="toc-t">Reading the Economy</span></li>
+<li><span class="toc-n">D</span><span class="toc-t">Faith and Stewardship</span></li>
+<li><span class="toc-n">E</span><span class="toc-t">Solutions to the Chapter Questions</span></li>
+</ol>
+</nav>
+<section id="preface-1" class="level2">
+<h2 class="anchored" data-anchor-id="preface-1">Preface</h2>
+<!-- Preface text comes from textbook/chapters/revised/preface_draft.md (headings one level down, links pointed at the site pages, source notes left out). Edit the draft, then copy changes here. -->
+<p>This book explains how money, banks, financial markets, and the Federal Reserve fit together as one system. It is written for business students and emphasizes reading the economy through balance sheets, market prices, and public data. This preface describes how the book is organized and how to use it.</p>
+<section id="what-the-book-covers" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-book-covers">What the book covers</h3>
+<p>The fourteen chapters build one argument in four parts.</p>
+<ul>
+<li><strong>Money and the economy (Chapters 1–3).</strong> What money does, how the quantity of money relates to inflation, and how to read GDP, inflation, unemployment, and payrolls.</li>
+<li><strong>Banks (Chapters 4–9).</strong> How payments work, how banks create money when they lend, why banks exist, how to measure credit and interest rate risk, and why banks are fragile. Bond markets connect banks’ balance sheets to the market prices used later in the book.</li>
+<li><strong>Market signals (Chapter 10).</strong> What credit spreads and the yield curve can tell us about risk and recession, and what those signals leave uncertain.</li>
+<li><strong>The Federal Reserve and the wider economy (Chapters 11–14).</strong> How the Fed sets policy, how policy reaches the economy, how exchange rates and the international financial system fit in, and how to judge the Fed and the financial system.</li>
+</ul>
+<p>Read the chapters in order because later chapters use ideas developed earlier. Give <a href="./chapters/ch05-banks-create-money.html">Chapter 5</a> particular attention, because its explanation of how bank lending creates deposits returns throughout the book.</p>
+<p>You need algebra, percentages, and the ability to read a line chart and a simple balance sheet. An introductory economics course helps, though the book reviews the core ideas it uses.</p>
+</section>
+<section id="how-each-chapter-is-organized" class="level3">
+<h3 class="anchored" data-anchor-id="how-each-chapter-is-organized">How each chapter is organized</h3>
+<p>Most chapters follow the same layout, and each part has a job.</p>
+<ul>
+<li><strong>The big idea and learning goals.</strong> The big idea states the chapter’s central argument. The learning goals describe what you should be able to explain or do after reading it. Read both before you start, then return to the goals when you finish. In the online book, click the learning-goals heading to expand the list.</li>
+<li><strong>Formal setup.</strong> A short reference section defines key terms and notation. Refer back to it when a term is unclear.</li>
+<li><strong>Numbered sections.</strong> The body of the chapter develops the reasoning through examples and economic mechanisms. Read the examples closely, including their assumptions. A reference such as “Chapter 5, Section 4” points to one of these sections.</li>
+<li><strong>Worked examples and cases.</strong> These carry a problem or application through its steps. Work the calculations on paper and explain why each step follows before comparing your work with the text.</li>
+<li><strong>Extensions and caveats, and practical interpretation.</strong> These explain where a simple model needs qualification and how the chapter applies to business or investment decisions.</li>
+<li><strong>Key takeaways.</strong> These restate the chapter’s main conclusions. Use them to check your explanation of the argument.</li>
+<li><strong>Common mistakes and misconceptions.</strong> Each mistaken belief is paired with a correction. If a misconception still sounds right, return to the section that explains it.</li>
+<li><strong>Questions for reflection.</strong> These ask you to apply the chapter’s ideas, as described below.</li>
+</ul>
+</section>
+<section id="charts-and-data" class="level3">
+<h3 class="anchored" data-anchor-id="charts-and-data">Charts and data</h3>
+<p>Many charts use public data from FRED, the Federal Reserve Bank of St.&nbsp;Louis’s economic database, and from the FDIC. Diagrams and illustrative tables serve a different purpose: they help you follow a mechanism or work through stated assumptions.</p>
+<p>This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St.&nbsp;Louis.</p>
+<p>In the online book, interactive charts let you hover over a line to see its values and drag across a period to zoom in. You can read the book without using Python. Appendix A explains how to bring a FRED series into a spreadsheet or a Python notebook if you want to extend a chart or use the data in a project.</p>
+<p>Because charts and worked data examples use dated snapshots, their coverage can differ, and later data releases may revise earlier observations. Check the period, units, and transformation before comparing a chart with a number in the text. If you extend a chart with newer data, ask whether the new observations support the explanation and where they suggest a qualification.</p>
+<p>The online <a href="./dashboard.html"><strong>Economy Dashboard</strong></a>, linked from the home page, collects price, labor-market, demand, and financing indicators. Use it alongside <a href="./chapters/ch03-reading-the-macroeconomy.html">Chapter 3</a> and Appendix C to practice reading several indicators together. Check each indicator’s observation date before using it to describe current conditions.</p>
+</section>
+<section id="the-appendices" class="level3">
+<h3 class="anchored" data-anchor-id="the-appendices">The appendices</h3>
+<p>Five appendices support the chapters. The first three explain how to find and interpret data; the last two provide optional reflection and suggested solutions.</p>
+<ul>
+<li><strong><a href="./chapters/appA-using-fred.html">Appendix A, Using FRED</a>.</strong> How to find a series, transform it, and download it. Read Sections 1 and 2 before the first FRED question in Chapter 2; use the later sections when you need Excel or Python.</li>
+<li><strong><a href="./chapters/appB-using-bankfind-and-the-ubpr.html">Appendix B, Using BankFind and the UBPR</a>.</strong> How to find financial data for FDIC-insured banks and use the Uniform Bank Performance Report to compare a bank with its peers. Use it with Chapters 7 and 9.</li>
+<li><strong><a href="./chapters/appC-reading-the-economy.html">Appendix C, Reading the Economy</a>.</strong> A field guide to the main economic indicators: what each measures, where to get it, and how to interpret it. Consult it when a chapter or news story mentions an unfamiliar indicator.</li>
+<li><strong><a href="./chapters/appD-faith-and-stewardship.html">Appendix D, Faith and Stewardship</a>.</strong> Optional reflections drawn from the course’s religious setting, including historical material and parables about money. The chapters can be read independently of this appendix.</li>
+<li><strong><a href="./chapters/appE-solutions.html">Appendix E, Solutions to the Chapter Questions</a>.</strong> Suggested solutions organized by chapter and question number. Use them after attempting the questions yourself.</li>
+</ul>
+</section>
+<section id="questions-and-solutions" class="level3">
+<h3 class="anchored" data-anchor-id="questions-and-solutions">Questions and solutions</h3>
+<p>Every chapter ends with questions for reflection. Some, usually calculations, have one right answer under the stated assumptions. Some ask you to retrieve data from FRED or BankFind and interpret it. Others ask for judgment, where the reasoning and its assumptions determine whether the answer is persuasive.</p>
+<p><a href="./chapters/appE-solutions.html">Appendix E</a> gives suggested solutions to the questions in all fourteen chapters. The numbering follows the questions: question 3 of Chapter 5 is answered in the third entry under Chapter 5.</p>
+<p>The data answers use October 2026 downloads, with bank Call Reports through June 30, 2026, and each answer identifies its period. Your numbers may differ if you use a later release or another period. Compare the method as well as the result: the series, units, dates, and calculation should match the question you are answering. For judgment questions, the appendix develops one defensible answer and explains its assumptions. Another conclusion can be reasonable if the argument supports it.</p>
+<p>Write your own answer before you look at the solution. Then compare the steps, identify where your reasoning differed, and try the question again if needed.</p>
+</section>
+<section id="a-suggested-way-to-study" class="level3">
+<h3 class="anchored" data-anchor-id="a-suggested-way-to-study">A suggested way to study</h3>
+<ol type="1">
+<li>Read the big idea and the learning goals.</li>
+<li>Read the numbered sections. At each chart, state what it measures and what pattern you see before reading the text’s explanation.</li>
+<li>Work the chapter’s examples on paper, keeping their assumptions visible.</li>
+<li>Read the key takeaways and misconceptions. Return to any section where you cannot yet explain the correction.</li>
+<li>Answer the questions for reflection in writing, then compare your reasoning with the solutions.</li>
+</ol>
+<p>The online book’s search can help you return to a term, bank, or data series mentioned earlier.</p>
+<p>Money and banking can look like a collection of unrelated facts about interest rates, bank failures, and Fed announcements. I hope that by the end of the book they look like one system, and that you can read tomorrow’s economic news and explain what it means.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* Book template behavior (included on every page by _quarto.yml; styles in styles.scss).
+
+   1. Section numbers in headings ("5.3") get their own color.
+
+   2. Figures (.mbfig, written by tools/md_to_qmd.py): the bold "Figure N.N. Title." moves above
+
+      the figure as a label and headline (with the .fig-sub subtitle under it), the "Source:"
+
+      sentence becomes a footer line.
+
+   3. Tables: the caption gets the same label-and-headline header; number columns align right.
+
+   4. Narrow charts (phones, narrow windows): legend under the plot, fewer ticks, smaller type,
+
+      no range slider. The original settings come back when the chart widens again.
+
+   5. Printing: charts redraw at the printed width without range buttons (print styles in styles.scss). */
+
+(function () {
+
+  "use strict";
+
+
+
+  function sectionNumbers() {
+
+    document.querySelectorAll("main h2").forEach(function (h) {
+
+      var t = h.firstChild;
+
+      if (!t || t.nodeType !== 3) return;
+
+      var m = t.nodeValue.match(/^(\s*(?:\d+|[A-Z])\.\d+)\s+/);
+
+      if (!m) return;
+
+      var span = document.createElement("span");
+
+      span.className = "sec-num";
+
+      span.textContent = m[1].trim();
+
+      t.nodeValue = t.nodeValue.slice(m[0].length);
+
+      h.insertBefore(document.createTextNode(" "), t);
+
+      h.insertBefore(span, h.firstChild);
+
+    });
+
+  }
+
+
+
+  /* Quarto writes an appendix title as one string ("Appendix A — Using FRED"); split it into the
+
+     same label + title spans a chapter gets, so it takes the "APPENDIX A" label style. */
+
+  function appendixClass() {
+
+    var s = document.querySelector("#title-block-header h1.title .quarto-section-identifier");
+
+    var m = s && !s.querySelector(".chapter-number") && s.textContent.match(/^Appendix ([A-Z])\s+—\s+(.+)$/);
+
+    if (!m) return;
+
+    s.innerHTML = "";
+
+    var n = document.createElement("span"), t = document.createElement("span");
+
+    n.className = "chapter-number"; n.textContent = m[1];
+
+    t.className = "chapter-title"; t.textContent = m[2];
+
+    s.appendChild(n); s.appendChild(t);
+
+    document.body.classList.add("mb-appendix");
+
+  }
+
+
+
+  var SOURCE = /(^|[.)]\s+)((?:Sources?|Data|Images?|Photos?):\s)/;
+
+
+
+  /* A caption is either one <p class="fig-caption"> or a <div class="fig-caption"> of <p>s. */
+
+  function paras(cap) {
+
+    var ps = cap.querySelectorAll(":scope > p");
+
+    return ps.length ? Array.prototype.slice.call(ps) : [cap];
+
+  }
+
+
+
+  function splitSource(capEl) {
+
+    var cap = paras(capEl).pop();
+
+    if (cap.querySelector(".fig-source")) return;
+
+    var nodes = cap.childNodes;
+
+    for (var i = nodes.length - 1; i >= 0; i--) {
+
+      var n = nodes[i];
+
+      if (n.nodeType !== 3) continue;
+
+      var m = n.nodeValue.match(SOURCE);
+
+      if (!m) continue;
+
+      var at = m.index + m[1].length;
+
+      var rest = n.splitText(at);
+
+      var span = document.createElement("span");
+
+      span.className = "fig-source";
+
+      cap.insertBefore(span, rest);
+
+      while (span.nextSibling) span.appendChild(span.nextSibling);
+
+      n.nodeValue = n.nodeValue.replace(/\s+$/, "");
+
+      return;
+
+    }
+
+  }
+
+
+
+  function figures() {
+
+    document.querySelectorAll(".fig-caption").forEach(splitSource);
+
+    document.querySelectorAll(".mbfig").forEach(function (fig) {
+
+      var caps = fig.querySelectorAll(".fig-caption");
+
+      if (caps.length === 1) {
+
+        var box = caps[0], cap = paras(box)[0], b = cap.firstElementChild;
+
+        var lead = cap.firstChild && cap.firstChild.nodeType === 3 ? cap.firstChild.nodeValue.trim() : "";
+
+        if (b && /^(B|STRONG)$/.test(b.tagName) && !lead && /^(Figure|Table)\s/.test(b.textContent)) {
+
+          /* "Figure 2.3. Money surged." becomes a small "Figure 2.3" label over the headline;
+
+             a [subtitle]{.fig-sub} in the caption (the measure and its units) goes under it. */
+
+          var title = document.createElement("div");
+
+          title.className = "fig-title";
+
+          var parts = b.innerHTML.match(/^((?:Figure|Table)\s+[\w.]*\w)\.\s*([\s\S]*)$/);
+
+          if (parts) {
+
+            var head = parts[2].replace(/\.\s*$/, "");
+
+            title.innerHTML = '<span class="fig-num">' + parts[1] + "</span>" +
+
+              (head ? '<span class="fig-head">' + head + "</span>" : "");
+
+          } else {
+
+            title.innerHTML = b.innerHTML;
+
+          }
+
+          var sub = box.querySelector(".fig-sub");
+
+          if (sub) title.appendChild(sub);
+
+          b.remove();
+
+          if (cap.firstChild && cap.firstChild.nodeType === 3)
+
+            cap.firstChild.nodeValue = cap.firstChild.nodeValue.replace(/^\s+/, "");
+
+          if (!cap.textContent.trim()) cap.remove();
+
+          if (!box.textContent.trim()) box.remove();
+
+          fig.insertBefore(title, fig.firstChild);
+
+        }
+
+      }
+
+    });
+
+  }
+
+
+
+  /* ---- tables ------------------------------------------------------------------- */
+
+  /* Caption "Table 7.1. Title. Note." becomes a label, a headline, and the note, styled like a
+
+     figure header. A column whose cells are mostly numbers ($1.2, 4.5%, (0.3), 12 bp) is marked
+
+     .num so it aligns right; columns with an explicit alignment in the Markdown keep it. */
+
+  var NUMBER = /^[\s$€£¥+\-−–(]*\d[\d,.]*\s*(%|bp|x|percent|trillion|billion|million)?\)?\s*$/i;
+
+
+
+  function tables() {
+
+    document.querySelectorAll("main table").forEach(function (t) {
+
+      if (t.closest(".tacct, .ubpr, .dtable") || t.classList.contains("dtable")) return;
+
+      var cap = t.querySelector(":scope > caption"), b = cap && cap.firstElementChild;
+
+      if (b && /^(B|STRONG)$/.test(b.tagName)) {
+
+        var m = b.innerHTML.match(/^(Table\s+[\w.]*\w)\.\s*([\s\S]*)$/);
+
+        if (m) {
+
+          var num = document.createElement("span"), head = document.createElement("span");
+
+          num.className = "fig-num"; num.innerHTML = m[1];
+
+          head.className = "fig-head"; head.innerHTML = m[2].replace(/\.\s*$/, "");
+
+          cap.insertBefore(num, b); cap.insertBefore(head, b); b.remove();
+
+          cap.classList.add("mb-cap");
+
+        }
+
+      }
+
+      var rows = Array.prototype.slice.call(t.querySelectorAll(":scope > tbody > tr"));
+
+      if (!rows.length) return;
+
+      var cols = rows[0].children.length;
+
+      for (var c = 1; c < cols; c++) {   /* the first column holds row labels */
+
+        var cells = rows.map(function (r) { return r.children[c]; }).filter(Boolean);
+
+        var filled = cells.filter(function (td) { return td.textContent.trim() && !/^[–—-]$/.test(td.textContent.trim()); });
+
+        if (!filled.length || cells.some(function (td) { return td.style.textAlign; })) continue;
+
+        var nums = filled.filter(function (td) { return NUMBER.test(td.textContent); }).length;
+
+        if (nums / filled.length < 0.75) continue;
+
+        cells.forEach(function (td) { td.classList.add("num"); });
+
+        var th = t.querySelector(":scope > thead > tr:last-child > :nth-child(" + (c + 1) + ")");
+
+        if (th && !th.style.textAlign) th.classList.add("num");
+
+      }
+
+    });
+
+  }
+
+
+
+  /* Keep wide tables inside the page, with a readable caption and a fixed row label.
+
+     Desktop captions and table formatting are unchanged. The real caption stays in
+
+     the table for assistive technology; the phone copy is visual only. */
+
+  function scrollableTables() {
+
+    var serial = 0;
+
+    document.querySelectorAll("main table").forEach(function (table) {
+
+      if (table.closest(".tacct, .mb-table-scroll")) return;
+
+      var shell = document.createElement("div"), scroll = document.createElement("div");
+
+      shell.className = "mb-table-shell";
+
+      scroll.className = "mb-table-scroll";
+
+      table.before(shell);
+
+      shell.appendChild(scroll);
+
+      scroll.appendChild(table);
+
+      var caption = table.querySelector(":scope > caption");
+
+      if (caption) {
+
+        var copy = document.createElement("div");
+
+        copy.className = "mb-table-caption" + (caption.classList.contains("mb-cap") ? " mb-cap" : "");
+
+        copy.innerHTML = caption.innerHTML;
+
+        copy.setAttribute("aria-hidden", "true");
+
+        copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+
+        shell.insertBefore(copy, scroll);
+
+      }
+
+      var cue = document.createElement("div");
+
+      cue.className = "mb-table-cue";
+
+      cue.id = "mb-table-cue-" + (++serial);
+
+      cue.textContent = "Swipe or scroll to compare all columns";
+
+      shell.insertBefore(cue, scroll);
+
+      function measure() {
+
+        // Measure without the mobile minimum first so widening the window restores the table.
+
+        shell.classList.remove("is-wide");
+
+        var wide = table.scrollWidth > scroll.clientWidth + 1;
+
+        shell.classList.toggle("is-wide", wide);
+
+        if (wide) {
+
+          scroll.tabIndex = 0;
+
+          scroll.setAttribute("role", "region");
+
+          scroll.setAttribute("aria-label", (caption ? caption.textContent.trim() : "Comparison table") + ", horizontally scrollable");
+
+        } else {
+
+          scroll.removeAttribute("tabindex");
+
+          scroll.removeAttribute("role");
+
+          scroll.removeAttribute("aria-label");
+
+        }
+
+      }
+
+      new ResizeObserver(measure).observe(shell);
+
+      measure();
+
+    });
+
+  }
+
+
+
+  /* ---- Plotly on phones ---------------------------------------------------------- */
+
+  var NARROW = 700;   /* chart width in px below which the narrow layout applies */
+
+
+
+  function phoneLayout(gd) {
+
+    var L = gd.layout || {}, upd = {};
+
+    var legendTraces = (gd.data || []).filter(function (t) { return t.showlegend !== false && t.name; });
+
+    if (L.showlegend !== false && legendTraces.length > 1) {
+
+      upd.legend = { orientation: "h", x: 0, xanchor: "left", y: -0.14, yanchor: "top", font: { size: 12 } };
+
+    }
+
+    var base = (L.font && L.font.size) || 14;
+
+    upd["font.size"] = Math.min(base, 12);
+
+    Object.keys(gd._fullLayout || {}).forEach(function (k) {
+
+      if (!/^[xy]axis\d*$/.test(k)) return;
+
+      upd[k + ".tickfont.size"] = 11;
+
+      upd[k + ".title.font.size"] = 12;
+
+      if (k[0] === "x") {
+
+        upd[k + ".nticks"] = 5;
+
+        if (gd._fullLayout[k].rangeslider && gd._fullLayout[k].rangeslider.visible)
+
+          upd[k + ".rangeslider.visible"] = false;
+
+      }
+
+    });
+
+    (L.annotations || []).forEach(function (a, i) {
+
+      var s = (a.font && a.font.size) || base;
+
+      upd["annotations[" + i + "].font.size"] = Math.min(s, 11);
+
+    });
+
+    return upd;
+
+  }
+
+
+
+  function snapshot(gd, keys) {
+
+    var orig = {};
+
+    keys.forEach(function (k) {
+
+      var v = k.split(/\.|\[|\]\.?/).filter(Boolean).reduce(function (o, p) {
+
+        return o == null ? undefined : o[p];
+
+      }, gd.layout);
+
+      orig[k] = v === undefined ? null : JSON.parse(JSON.stringify(v));
+
+    });
+
+    return orig;
+
+  }
+
+
+
+  function adapt() {
+
+    if (!window.Plotly) return;
+
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+
+      if (!gd._fullLayout || gd.closest(".qsec, .dash-hero")) return;   /* the dashboard lays out its own charts */
+
+      var narrow = gd.offsetWidth < NARROW;
+
+      if (narrow && !gd._mbOrig) {
+
+        var upd = phoneLayout(gd);
+
+        gd._mbOrig = snapshot(gd, Object.keys(upd));
+
+        Plotly.relayout(gd, upd);
+
+      } else if (!narrow && gd._mbOrig) {
+
+        var back = gd._mbOrig;
+
+        gd._mbOrig = null;
+
+        Plotly.relayout(gd, back);
+
+      }
+
+    });
+
+  }
+
+
+
+  function ready(fn) {
+
+    if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn);
+
+  }
+
+
+
+  /* ---- Plotly in print ----------------------------------------------------------- */
+
+  /* Printing doesn't resize charts, so they would keep their screen width. Before printing,
+
+     each chart is redrawn at the printed column's width with no range buttons or slider;
+
+     after printing, its screen settings come back. */
+
+  var PRINT_WIDTH = 680;   /* letter page minus the @page margins in styles.scss, in CSS px */
+
+
+
+  function beforePrint() {
+
+    document.querySelectorAll("details.chapter-goals:not([open])").forEach(function (goals) {
+
+      goals.dataset.mbPrintOpen = "true";
+
+      goals.open = true;
+
+    });
+
+    if (!window.Plotly) return;
+
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+
+      if (!gd._fullLayout || gd._mbPrint) return;
+
+      var upd = { width: Math.min(PRINT_WIDTH, gd._fullLayout.width || PRINT_WIDTH) };
+
+      Object.keys(gd._fullLayout).forEach(function (k) {
+
+        if (!/^xaxis\d*$/.test(k)) return;
+
+        if (gd._fullLayout[k].rangeslider && gd._fullLayout[k].rangeslider.visible) upd[k + ".rangeslider.visible"] = false;
+
+        if (gd._fullLayout[k].rangeselector && gd._fullLayout[k].rangeselector.visible) upd[k + ".rangeselector.visible"] = false;
+
+      });
+
+      gd._mbPrint = snapshot(gd, Object.keys(upd));
+
+      Plotly.relayout(gd, upd);
+
+    });
+
+  }
+
+
+
+  function afterPrint() {
+
+    document.querySelectorAll("details[data-mb-print-open]").forEach(function (goals) {
+
+      goals.open = false;
+
+      delete goals.dataset.mbPrintOpen;
+
+    });
+
+    if (!window.Plotly) return;
+
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+
+      if (!gd._mbPrint) return;
+
+      var back = gd._mbPrint;
+
+      gd._mbPrint = null;
+
+      Plotly.relayout(gd, back);
+
+    });
+
+  }
+
+
+
+  ready(function () {
+
+    sectionNumbers();
+
+    appendixClass();
+
+    figures();
+
+    tables();
+
+    scrollableTables();
+
+  });
+
+  window.addEventListener("load", adapt);
+
+  var timer;
+
+  window.addEventListener("resize", function () {
+
+    if (window.matchMedia("print").matches) return;
+
+    clearTimeout(timer); timer = setTimeout(adapt, 200);
+
+  });
+
+  window.addEventListener("beforeprint", beforePrint);
+
+  window.addEventListener("afterprint", afterPrint);
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/ch01-why-money-matters.html" class="pagination-link" aria-label="Why Money Matters">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why Money Matters</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,75 @@
+// Design tokens shared by the online book (styles.scss), the Economy Dashboard
+// (dashboard/dashboard.css reads the CSS variables), and the video slides
+// (videos/_theme/mb.scss). Change a color here and all three follow.
+// The Python twin for charts is site/mb_theme.py (and the palette in
+// chapters/_figures/_shared/_setup.md); keep the hex values in step.
+//
+// Color carries meaning, the same way everywhere:
+//   teal    core concepts: headings, key terms, learning goals, the main chart series
+//   copper  the one thing to notice: the big idea, key takeaways, section markers,
+//           the highlighted chart series. Used sparingly.
+//   gray    comparison and context: the series you compare against (charts use a cool gray;
+//           sage remains for quiet fills in diagrams)
+//   neutral supporting material: body text, rules, captions, the end-of-chapter band
+// Teal is also the house signature: the short bar above every figure title.
+
+// ink and neutrals: near-black text on a white page, with cool grays tinted toward the teal.
+// White is the page for reading and for charts (the Economist and FT web model); color is
+// reserved for meaning, so the page itself stays neutral.
+$mb-ink:         #142022;   // near-black: headings, key terms, chart titles
+$mb-text:        #1F2A2C;   // body text
+$mb-ink-2:       #4A5557;   // secondary text, chart subtitles and tick labels
+$mb-muted:       #637072;   // labels, captions, sources (4.9:1 on white)
+$mb-ink-3:       #8A9496;   // faint text, metadata
+$mb-line:        #E3E7E8;   // hairlines, chart gridlines
+$mb-line-strong: #C3CACC;   // borders, axis rules
+$mb-surface:     #FFFFFF;   // the page
+$mb-card:        #FFFFFF;   // cards and boxes on the page
+$mb-sunk:        #F3F5F5;   // wells: code, end-of-chapter band
+
+// teal: core concepts
+$mb-teal:        #007C84;   // accents, rules, main chart series
+$mb-teal-deep:   #0E6268;   // text-safe teal (links, small labels)
+$mb-teal-ink:    #173F43;   // deep teal surfaces (title slides, hero bands)
+$mb-teal-wash:   #E5F1F1;
+
+// copper: the thing to notice
+$mb-copper:      #C07849;   // markers, rules, highlighted chart series
+$mb-copper-deep: #9A5B33;   // text-safe copper (small labels)
+$mb-copper-wash: #F6E9DE;
+$mb-copper-light: #E0A47A;   // copper on deep-teal surfaces
+
+// sage: comparison and context
+$mb-sage:        #A8B9AD;   // comparison series, quiet fills
+$mb-sage-line:   #7E9886;   // sage that holds up as a thin line or border
+$mb-sage-wash:   #E7EDE7;
+
+// gains and losses (T-accounts), kept apart from copper
+$mb-green:       #2F7D57;
+$mb-green-wash:  #E3F0E7;
+$mb-red:         #B23F35;
+$mb-red-wash:    #F7E4E1;
+$mb-yellow-wash: #FBF0D0;
+
+$mb-radius:      4px;    // editorial, not app-like: small corners, rules over containers
+$mb-radius-lg:   6px;
+$mb-font:        "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+$mb-serif:       "Source Serif 4", Georgia, "Times New Roman", serif;
+
+@mixin mb-root-vars {
+  :root {
+    --mb-ink: #{$mb-ink}; --mb-text: #{$mb-text}; --mb-ink-2: #{$mb-ink-2};
+    --mb-muted: #{$mb-muted}; --mb-ink-3: #{$mb-ink-3};
+    --mb-line: #{$mb-line}; --mb-line-strong: #{$mb-line-strong};
+    --mb-surface: #{$mb-surface}; --mb-card: #{$mb-card}; --mb-sunk: #{$mb-sunk};
+    --mb-teal: #{$mb-teal}; --mb-teal-deep: #{$mb-teal-deep}; --mb-teal-ink: #{$mb-teal-ink};
+    --mb-teal-wash: #{$mb-teal-wash};
+    --mb-copper: #{$mb-copper}; --mb-copper-deep: #{$mb-copper-deep}; --mb-copper-wash: #{$mb-copper-wash}; --mb-copper-light: #{$mb-copper-light};
+    --mb-sage: #{$mb-sage}; --mb-sage-line: #{$mb-sage-line}; --mb-sage-wash: #{$mb-sage-wash};
+    --mb-green: #{$mb-green}; --mb-green-wash: #{$mb-green-wash};
+    --mb-red: #{$mb-red}; --mb-red-wash: #{$mb-red-wash};
+    --mb-radius: #{$mb-radius}; --mb-radius-lg: #{$mb-radius-lg};
+    --mb-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;   /* literal: interpolation would drop the quotes */
+    --mb-shadow: none;   /* flat: boxes are set off by rules and hairlines, not shadows */
+  }
+}

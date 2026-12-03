@@ -1,0 +1,27 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py. 'display' entries are whole-line formulas; 'inline' entries are replaced inside sentences, longest first.",
+  "display": {
+    "M = k × (P × Y)": "M = k \\times (P \\times Y)",
+    "M = (1/V) × P × Y": "M = \\frac{1}{V} \\times P \\times Y",
+    "CPI = (cost of basket today / cost of basket in base period) × 100": "\\text{CPI} = \\frac{\\text{cost of basket today}}{\\text{cost of basket in base period}} \\times 100",
+    "inflation rate = (CPI this month / CPI twelve months earlier − 1) × 100": "\\text{inflation rate} = \\left(\\frac{\\text{CPI this month}}{\\text{CPI twelve months earlier}} - 1\\right) \\times 100",
+    "(294.957 / 270.654 − 1) × 100 = 9.0%": "\\left(\\frac{294.957}{270.654} - 1\\right) \\times 100 = 9.0\\%",
+    "deficit = government spending − taxes = new bonds held by the public + new money": "\\text{deficit} = \\text{government spending} - \\text{taxes} = \\text{new bonds held by the public} + \\text{new money}",
+    "1.396 × 0.810 = 1.131 = 1.079 × 1.048": "1.396 \\times 0.810 = 1.131 = 1.079 \\times 1.048",
+    "0.973 × 1.179 = 1.147 = 1.095 × 1.047": "0.973 \\times 1.179 = 1.147 = 1.095 \\times 1.047",
+    "1.358 × 0.955 = 1.297 = 1.182 × 1.098": "1.358 \\times 0.955 = 1.297 = 1.182 \\times 1.098",
+    "1.02 × 1.02 × 1.02 × 1.02 = 1.082": "1.02^4 = 1.02 \\times 1.02 \\times 1.02 \\times 1.02 = 1.082"
+  },
+  "inline": {
+    "M × V = P × Y": "M \\times V = P \\times Y",
+    "P × Y": "P \\times Y",
+    "k = 1/V": "k = 1/V",
+    "k = 1": "k = 1",
+    "V = 2": "V = 2",
+    "M": "M",
+    "V": "V",
+    "P": "P",
+    "Y": "Y",
+    "k": "k"
+  }
+}

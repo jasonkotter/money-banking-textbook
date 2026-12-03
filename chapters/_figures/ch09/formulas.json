@@ -1,0 +1,11 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py.",
+  "display": {
+    "NIM = (interest income − interest expense) / average earning assets": "\\text{NIM} = \\frac{\\text{interest income} - \\text{interest expense}}{\\text{average earning assets}}",
+    "gap = (interest-sensitive assets − interest-sensitive liabilities) / total assets": "\\text{gap} = \\frac{\\text{interest-sensitive assets} - \\text{interest-sensitive liabilities}}{\\text{total assets}}",
+    "efficiency ratio = noninterest expense / (net interest income + noninterest income)": "\\text{efficiency ratio} = \\frac{\\text{noninterest expense}}{\\text{net interest income} + \\text{noninterest income}}",
+    "risk-weighted assets = (asset 1 × weight 1) + (asset 2 × weight 2) + ...": "\\text{risk-weighted assets} = (\\text{asset}_1 \\times \\text{weight}_1) + (\\text{asset}_2 \\times \\text{weight}_2) + \\cdots",
+    "capital adequacy ratio = capital / risk-weighted assets": "\\text{capital adequacy ratio} = \\frac{\\text{capital}}{\\text{risk-weighted assets}}",
+    "leverage ratio = capital / total assets": "\\text{leverage ratio} = \\frac{\\text{capital}}{\\text{total assets}}"
+  }
+}

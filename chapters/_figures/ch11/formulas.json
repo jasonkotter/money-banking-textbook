@@ -1,0 +1,7 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py. Series IDs (EFFR, IORB) stay as code.",
+  "display": {},
+  "inline": {
+    "(1 + c/d) / (r/d + c/d)": "\\frac{1 + c/d}{r/d + c/d}"
+  }
+}

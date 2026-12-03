@@ -1,0 +1,14 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py.",
+  "display": {
+    "non-current loans = loans 90+ days past due + loans on non-accrual": "\\text{non-current loans} = \\text{loans 90+ days past due} + \\text{loans on non-accrual}",
+    "delinquency ratio = non-current loans / total loans": "\\text{delinquency ratio} = \\frac{\\text{non-current loans}}{\\text{total loans}}",
+    "net charge-off ratio = (charge-offs - recoveries) / total loans": "\\text{net charge-off ratio} = \\frac{\\text{charge-offs} - \\text{recoveries}}{\\text{total loans}}",
+    "loan loss reserve ratio = allowance for loan losses / total loans": "\\text{loan loss reserve ratio} = \\frac{\\text{allowance for loan losses}}{\\text{total loans}}",
+    "NPL coverage ratio = allowance for loan losses / non-current loans": "\\text{NPL coverage ratio} = \\frac{\\text{allowance for loan losses}}{\\text{non-current loans}}",
+    "ROE = ROA × (assets / equity)": "\\text{ROE} = \\text{ROA} \\times \\frac{\\text{assets}}{\\text{equity}}"
+  },
+  "plain": {
+    "-\\$24": "−\\$24", "-\\$26": "−\\$26", "-\\$49": "−\\$49", "-\\$58": "−\\$58"
+  }
+}

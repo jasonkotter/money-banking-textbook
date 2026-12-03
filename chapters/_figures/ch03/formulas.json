@@ -1,0 +1,15 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py.",
+  "display": {
+    "GDP = C + I + G + NX": "\\text{GDP} = C + I + G + NX",
+    "annualized growth rate = (1 + quarterly growth rate)^4 − 1": "\\text{annualized growth rate} = (1 + \\text{quarterly growth rate})^4 - 1",
+    "U3 unemployment rate = unemployed / labor force": "\\text{U3 unemployment rate} = \\frac{\\text{unemployed}}{\\text{labor force}}",
+    "(1.0055)^4 − 1 ≈ 0.022": "(1.0055)^4 - 1 \\approx 0.022"
+  },
+  "inline": {
+    "U4 = (30 + 10) / (630 + 10) = 40 / 640 = 0.0625": "\\text{U4} = \\frac{30 + 10}{630 + 10} = \\frac{40}{640} = 0.0625",
+    "U3 = 30 / 630 ≈ 0.048": "\\text{U3} = 30 / 630 \\approx 0.048",
+    "C + I + G + NX": "C + I + G + NX",
+    "NX": "NX", "C": "C", "I": "I", "G": "G"
+  }
+}

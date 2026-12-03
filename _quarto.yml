@@ -1,0 +1,49 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Money, Banking, and the Macroeconomy"
+  subtitle: "for Business Students"
+  author: "Jason Kotter"
+  chapters:
+    - index.qmd
+    - chapters/ch01-why-money-matters.qmd
+    - chapters/ch02-money-inflation-and-measurement.qmd
+    - chapters/ch03-reading-the-macroeconomy.qmd
+    - chapters/ch04-payments-and-crypto.qmd
+    - chapters/ch05-banks-create-money.qmd
+    - chapters/ch06-information-frictions-and-why-banks-exist.qmd
+    - chapters/ch07-measuring-bank-credit-risk.qmd
+    - chapters/ch08-bonds-and-interest-rate-risk.qmd
+    - chapters/ch09-bank-fragility-liquidity-and-capital.qmd
+    - chapters/ch10-market-signals-credit-spreads-and-the-yield-curve.qmd
+    - chapters/ch11-central-banking-and-monetary-policy.qmd
+    - chapters/ch12-how-monetary-policy-reaches-the-economy.qmd
+    - chapters/ch13-exchange-rates-and-the-international-financial-system.qmd
+    - chapters/ch14-judging-the-fed-and-the-financial-system.qmd
+  appendices:
+    - dashboard.qmd   # unnumbered, listed just before Appendix A
+    - chapters/appA-using-fred.qmd
+    - chapters/appB-using-bankfind-and-the-ubpr.qmd
+    - chapters/appC-reading-the-economy.qmd
+    - chapters/appD-faith-and-stewardship.qmd
+    - chapters/appE-solutions.qmd
+  page-navigation: true
+  search: true
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    # Chapters are numbered (title and sidebar); sections are numbered in the drafts (5.1, 5.2).
+    number-sections: true
+    number-depth: 1
+    include-after-body: assets/book-js.html
+    toc: true
+    toc-depth: 2
+    fig-responsive: true
+    html-math-method: mathjax
+
+execute:
+  echo: false   # the chapters show no code; the Python lives in the Colab labs (A.4)
+  warning: false

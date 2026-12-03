@@ -1,0 +1,27 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py. 'display' entries are whole-line formulas; 'inline' entries are replaced inside sentences, longest first.",
+  "display": {
+    "reserve ratio = reserves / deposits": "\\text{reserve ratio} = \\frac{\\text{reserves}}{\\text{deposits}}",
+    "simple multiplier = 1 / rr": "\\text{simple multiplier} = \\frac{1}{rr}",
+    "change in money supply = (1 / rr) * change in monetary base": "\\text{change in money supply} = \\frac{1}{rr} \\times \\text{change in monetary base}",
+    "money multiplier = money / monetary base = (currency + deposits) / (currency + reserves)": "\\text{money multiplier} = \\frac{\\text{money}}{\\text{monetary base}} = \\frac{\\text{currency} + \\text{deposits}}{\\text{currency} + \\text{reserves}}",
+    "money multiplier = (1 + c/d) / (c/d + r/d)": "\\text{money multiplier} = \\frac{1 + c/d}{c/d + r/d}",
+    "money multiplier = (1 + 0.10) / (0.10 + 0.10) = 1.10 / 0.20 = 5.5": "\\text{money multiplier} = \\frac{1 + 0.10}{0.10 + 0.10} = \\frac{1.10}{0.20} = 5.5"
+  },
+  "inline": {
+    "(1 + 0.114) / (0.114 + 0.140) = 1.114 / 0.254": "\\frac{1 + 0.114}{0.114 + 0.140} = \\frac{1.114}{0.254}",
+    "1 / 0.10 = 10": "1 / 0.10 = 10",
+    "1 / r/d": "1/(r/d)",
+    "1 / rr": "1/rr",
+    "rr = 0.10": "rr = 0.10",
+    "c/d = 0.10": "c/d = 0.10",
+    "r/d = 0.10": "r/d = 0.10",
+    "c/d = 0": "c/d = 0",
+    "c/d": "c/d",
+    "r/d": "r/d",
+    "rr": "rr"
+  },
+  "plain": {
+    "reserves / deposits": "reserves ÷ deposits"
+  }
+}

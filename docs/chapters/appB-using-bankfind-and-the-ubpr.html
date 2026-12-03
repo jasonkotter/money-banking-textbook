@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix B — Using BankFind and the UBPR – Money, Banking, and the Macroeconomy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/appC-reading-the-economy.html" rel="next">
+<link href="../chapters/appA-using-fred.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ee215293e573e308d482b7097cc5a65b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../dashboard.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appB-using-bankfind-and-the-ubpr.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Using BankFind and the UBPR</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Money, Banking, and the Macroeconomy</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01-why-money-matters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why Money Matters</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02-money-inflation-and-measurement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Money, Inflation, and the Quantity Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03-reading-the-macroeconomy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Reading the Macroeconomy</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04-payments-and-crypto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Payments, Bank Liabilities, and Crypto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05-banks-create-money.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">How Banks Create Money</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06-information-frictions-and-why-banks-exist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Adverse Selection, Moral Hazard, and Why Banks Exist</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07-measuring-bank-credit-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">How to Measure Bank Credit Risk</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08-bonds-and-interest-rate-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Bond Markets and Interest Rate Risk</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09-bank-fragility-liquidity-and-capital.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Why Banks Are Fragile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10-market-signals-credit-spreads-and-the-yield-curve.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">What Bond Markets Tell Us About Risk and Recession</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch11-central-banking-and-monetary-policy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Federal Reserve: Balance Sheet, Tools, and Mandate</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch12-how-monetary-policy-reaches-the-economy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">How Monetary Policy Reaches the Economy</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch13-exchange-rates-and-the-international-financial-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Exchange Rates and the International Financial System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch14-judging-the-fed-and-the-financial-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Judging the Fed and the Financial System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../dashboard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Economy Dashboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appA-using-fred.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Using FRED</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appB-using-bankfind-and-the-ubpr.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Using BankFind and the UBPR</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appC-reading-the-economy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Reading the Economy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appD-faith-and-stewardship.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Faith and Stewardship</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appE-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Solutions to the Chapter Questions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#b.1-finding-a-bank-in-bankfind" id="toc-b.1-finding-a-bank-in-bankfind" class="nav-link active" data-scroll-target="#b.1-finding-a-bank-in-bankfind">B.1 Finding a bank in BankFind</a></li>
+  <li><a href="#b.2-the-call-report-data" id="toc-b.2-the-call-report-data" class="nav-link" data-scroll-target="#b.2-the-call-report-data">B.2 The call-report data</a></li>
+  <li><a href="#b.3-the-ubpr" id="toc-b.3-the-ubpr" class="nav-link" data-scroll-target="#b.3-the-ubpr">B.3 The UBPR</a></li>
+  <li><a href="#b.4-the-bankfind-api" id="toc-b.4-the-bankfind-api" class="nav-link" data-scroll-target="#b.4-the-bankfind-api">B.4 The BankFind API</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../dashboard.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appB-using-bankfind-and-the-ubpr.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Using BankFind and the UBPR</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appB" class="quarto-section-identifier">Appendix B — Using BankFind and the UBPR</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by site/tools/md_to_qmd.py from textbook/chapters/revised/appB-using-bankfind-and-the-ubpr_draft.md. Edit the draft or the snippets, not this file. -->
+<p>Insured banks file quarterly Call Reports, and the FDIC publishes financial data drawn from those filings.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Chapter 7 explains what a Call Report is and how its numbers differ from a 10-K; this appendix explains how to get to them. Two free sources cover the bank-level measures in this book: <strong>BankFind</strong>, the FDIC’s website for bank information and financial reports, and the <strong>UBPR</strong>, which arranges Call Report data for comparison with peers. BankFind and the UBPR can differ in their definitions and adjustments. For more than a bank or two, the BankFind API (Section 4) makes retrieval much faster.</p>
+<section id="b.1-finding-a-bank-in-bankfind" class="level2">
+<h2 class="anchored" data-anchor-id="b.1-finding-a-bank-in-bankfind">B.1 Finding a bank in BankFind</h2>
+<p>BankFind provides current and historical information on FDIC-insured institutions. Start with a name or location, then check the bank’s identity and whether it is active. Inactive records are useful when studying institutions that failed, merged or otherwise ceased operating under that charter. For a current-bank analysis, select the active institution you intend to study.</p>
+<p>A familiar name may refer to several institutions, including historical records. The <strong>FDIC certificate number</strong> identifies the insured institution more precisely than its name. Zions Bancorporation, N.A., in Salt Lake City has certificate number 2270; Bank of Utah, in Ogden, has certificate number 17159. Check the name and location alongside the number, and distinguish the bank from any holding company. Section 4 uses the certificate number to select the bank’s financial records.</p>
+</section>
+<section id="b.2-the-call-report-data" class="level2">
+<h2 class="anchored" data-anchor-id="b.2-the-call-report-data">B.2 The call-report data</h2>
+<p>From the bank’s page, look for Financial Reporting. Treat the report names here as a guide, because page labels and controls can change. Before using a number, check its units and reporting date. Dollar figures in the financial reports are in thousands of dollars, while the ratios discussed here are percentages. Select the historical date you need, as Chapter 7 does for Zions in 2022, rather than assuming the displayed quarter matches your analysis. If the report is in percentage mode, read the stated denominator; select dollars when you need dollar inputs. Check the income basis as well, because year-to-date income through September covers nine months while a quarterly view covers three. Annualized ratios require another adjustment (Chapter 7, Section 10).</p>
+<p>The inputs for Chapter 7’s four credit-risk ratios sit in two reports. In Assets, Liabilities, and Capital, expand total loans and leases to find gross loans and the allowance. In the same report’s past-due and non-accrual section, find loans 90 days or more past due and still accruing, and loans on non-accrual. Use the loan-and-lease components; a broader asset total can include other exposures. The second report, Income and Expense, lists net charge-offs in its memoranda. A charge-off reduces a loan and its allowance, which is why it does not appear as a separate expense line.</p>
+<p>Chapter 9’s inputs are nearby. Expanding securities, and then the memoranda beneath it, separates held-to-maturity from available-for-sale securities, each at amortized cost and at fair value. Under deposits, look for the estimate of insured deposits. For the book’s estimated uninsured share of total deposits, subtract estimated insured deposits (<code>DEPINS</code>) from total deposits (<code>DEP</code>), then divide by <code>DEP</code>. The insured estimate covers domestic offices and insured branches in Puerto Rico and U.S. territories and possessions; total deposits also include foreign-office deposits.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Keep that coverage and the deposit denominator explicit. Subtracting a displayed insured percentage from 100 can give a different measure if that percentage uses a different deposit base.</p>
+<p>BankFind also supplies many ratios directly. The <strong>Performance and Condition Ratios</strong> report lists the four credit-risk ratios, ROA and ROE, net interest margin, the efficiency ratio and net loans to deposits. It also breaks charge-offs and delinquencies out by loan type. Before treating a difference from your own calculation as an error, compare definitions. The FDIC’s net charge-off ratio, for example, divides by average loans; a hand calculation using year-end loans need not match.</p>
+<p>Two features help when a number is familiar but its field name or definition is not. Look for a formatted download under <strong>Download results</strong> and check whether it includes API names, the field names used in Section 4, alongside the reported items. When you do not know the variable name, search BankFind’s glossary by description. The official API documentation also provides field names and formulas, so it offers another route when a download’s format changes.</p>
+</section>
+<section id="b.3-the-ubpr" class="level2">
+<h2 class="anchored" data-anchor-id="b.3-the-ubpr">B.3 The UBPR</h2>
+<p>Look for the <strong>Uniform Bank Performance Report (UBPR)</strong> link on a bank’s financial pages in BankFind, or start from the <a href="https://www.ffiec.gov/data/ubpr">FFIEC’s UBPR page</a>. Select the bank and reporting date, then generate the report. If it opens in a separate window, you may need to allow pop-ups. Keeping it in a browser tab beside BankFind makes comparisons easier.</p>
+<p><strong>The cover page</strong> names the bank’s peer group. Chapter 7, Section 13 explains how to assess the comparison with that group. The 2026 guide uses eight ordinary commercial-bank groups based on quarterly average assets, with separate new-bank and specialty groups. Read the actual report’s group and date; a bank’s quarter-end assets alone do not establish its assigned group or its historical comparisons.</p>
+<p><strong>The Summary Ratios page</strong> shows, for each reporting date, the bank’s value, its peer group’s average, and its percentile, as Figure 7.5 labels. The peer average is a trimmed mean that excludes observations above the 95th and below the 5th percentile. It can differ from the median, and the retained banks can differ across ratios. Percentile rankings use the full peer group.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Open a ratio’s definition before comparing it with BankFind. Net charge-offs appear as “net loss to average total loans and leases,” and the delinquency measure includes “90+ days” and “nonaccrual.” The allowance ratio uses <strong>ACL</strong>, or allowance for credit losses, on loans held for investment divided by loans held for investment. That denominator can differ from the gross-loan denominator used in Chapter 7. The summary also includes ACL divided by nonaccrual loans, expressed in <strong>times</strong>. That ratio differs from the book’s NPL coverage ratio, which includes loans 90 days past due and still accruing in the denominator and is expressed in <strong>percent</strong>. Use matching components to calculate the book’s measure.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> A ratio’s chart view can show the bank, a peer comparison or the bank’s percentile over time. Check the selected view and legend before interpreting a line.</p>
+<p><strong>Interest rate risk</strong> (Chapter 9) has two pages in the guide. Interest Rate Risk Analysis Page 9A reports unrealized appreciation or depreciation on available-for-sale and held-to-maturity securities, each as a percent of Tier 1 capital. Page 9 groups assets and liabilities by maturity or repricing horizon. Its net short-term position subtracts short-term liabilities from short-term assets and divides by total assets; its net long-term position subtracts long-term liabilities from long-term assets and divides by total assets. The net long-term position is not the same as the long-term-asset share alone. Some mortgage-backed securities use expected-life buckets, so check the detailed definitions before trying to reproduce these measures from Call Report fields.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Online page letters may differ from the guide’s numbering; use the contents to identify the measure.</p>
+<p>Read a negative short-term position carefully. A movement from −50% to −40% is an upward trend and a smaller gap in absolute value. A higher percentile means a higher numerical value; it does not establish that the bank is safer on every dimension.</p>
+<p><strong>The net interest margin</strong> appears in Margin Analysis on the Summary Ratios page as net interest income (TE) to average earning assets. <strong>Tax-equivalent (TE)</strong> income adds an estimated tax benefit to tax-exempt income, including qualifying municipal interest, before computing the margin. BankFind’s ordinary margin does not make that adjustment, so the two can differ.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Other calculation differences may also matter. For a UBPR percentile comparison, use the UBPR margin and its peer values together.</p>
+<p><strong>Liquidity</strong> (Chapter 9) appears in two places. The Summary Ratios page includes net loans and leases to deposits. Liquidity &amp; Funding Page 10 reports liquid-asset measures and an estimate of uninsured deposits as a percent of <strong>total assets</strong>. That uninsured estimate covers domestic offices and insured branches in Puerto Rico and U.S. territories and possessions, and not every bank completes the underlying item.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> It differs from Chapter 9’s estimated uninsured share of <strong>total deposits</strong>. Check both the numerator’s coverage and the denominator before comparing the two.</p>
+<p><strong>The efficiency ratio</strong> is listed on the Noninterest Income and Expenses page, under Other Income and Expense Ratios. Look there if you do not find it on Summary Ratios.</p>
+<p>Table B.1 collects the locations for every ratio in Chapters 7 and 9.</p>
+<table class="caption-top table">
+<caption><strong>Table B.1. Where to Find Each Ratio.</strong> BankFind reports a bank’s financial measures; the UBPR adds peer averages and percentiles. Check definitions before comparing their ratios.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Measure</th>
+<th>BankFind</th>
+<th>UBPR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Credit</td>
+<td>Delinquency ratio</td>
+<td>Performance and Condition Ratios; inputs in Assets, Liabilities, and Capital</td>
+<td>Summary Ratios (“90 days past due” and “nonaccrual”)</td>
+</tr>
+<tr class="even">
+<td>Credit</td>
+<td>Net charge-off ratio</td>
+<td>Performance and Condition Ratios; input in Income and Expense memoranda</td>
+<td>Summary Ratios (“net loss to average total loans and leases”)</td>
+</tr>
+<tr class="odd">
+<td>Credit</td>
+<td>Loan loss reserve ratio</td>
+<td>Performance and Condition Ratios</td>
+<td>Summary Ratios (ACL to loans held for investment; check denominator)</td>
+</tr>
+<tr class="even">
+<td>Credit</td>
+<td>NPL coverage ratio</td>
+<td>Performance and Condition Ratios</td>
+<td>Calculate from matching components; summary ACL/nonaccrual ratio uses a narrower denominator and times</td>
+</tr>
+<tr class="odd">
+<td>Interest rate</td>
+<td>Net interest margin</td>
+<td>Performance and Condition Ratios</td>
+<td>Summary Ratios, Margin Analysis (tax-equivalent)</td>
+</tr>
+<tr class="even">
+<td>Interest rate</td>
+<td>Unrealized securities losses</td>
+<td>securities memoranda (amortized cost and fair value)</td>
+<td>Interest Rate Risk Analysis Page 9A</td>
+</tr>
+<tr class="odd">
+<td>Interest rate</td>
+<td>One-year gap</td>
+<td>construct from maturity/repricing fields</td>
+<td>Interest Rate Risk Analysis Page 9, net short-term position; check detailed definition</td>
+</tr>
+<tr class="even">
+<td>Liquidity</td>
+<td>Loan-to-deposit ratio</td>
+<td>Performance and Condition Ratios (net loans to deposits)</td>
+<td>Summary Ratios, liquidity section</td>
+</tr>
+<tr class="odd">
+<td>Liquidity</td>
+<td>Cash-assets ratio</td>
+<td>cash and balances due, over total assets</td>
+<td>Liquidity &amp; Funding Page 10</td>
+</tr>
+<tr class="even">
+<td>Liquidity</td>
+<td>Uninsured share</td>
+<td>(<code>DEP</code> − <code>DEPINS</code>)/<code>DEP</code> for the book’s total-deposit measure</td>
+<td>Liquidity &amp; Funding Page 10 estimate uses covered-office uninsured deposits/assets, a different measure</td>
+</tr>
+<tr class="odd">
+<td>Capital</td>
+<td>CET1 and Tier 1 leverage ratios</td>
+<td>Performance and Condition Ratios, when reported</td>
+<td>Capital Analysis pages; qualifying CBLR electors do not report risk-weighted capital ratios</td>
+</tr>
+<tr class="even">
+<td>Performance</td>
+<td>Efficiency ratio</td>
+<td>Performance and Condition Ratios</td>
+<td>Noninterest Income and Expenses</td>
+</tr>
+</tbody>
+</table>
+<p><em>Source: lecture walkthroughs and the FFIEC UBPR User’s Guide. Locations are a guide; check the current report’s definitions and available fields. CBLR reporting availability is discussed in the guide’s Capital Analysis section. Live controls remain subject to V-appB-001.</em></p>
+</section>
+<section id="b.4-the-bankfind-api" class="level2">
+<h2 class="anchored" data-anchor-id="b.4-the-bankfind-api">B.4 The BankFind API</h2>
+<p>Readers who skip this section can still follow the chapters. Retrieving a bank’s reports and checking a ratio by hand once helps explain what the data mean, but for more than one or two banks, the FDIC’s application programming interface (API) is much faster. You send a request specifying the bank, fields and observations you want, and the FDIC returns data in JSON, a structured text format that Python can read. At the time of this revision, the BankFind API accepts these requests without a key or account; check the current documentation if access requirements change.</p>
+<p>The short program below pulls Bank of Utah’s eight most recent available quarterly records and checks the FDIC’s coverage ratio. The certificate number goes in the filter; the field names come from BankFind’s official field documentation. The documented numerator of <code>LNRESNCR</code> is <code>LNATRESJ</code>, the allowance including allocated transfer risk, and the denominator is <code>NCLNLS</code>, noncurrent loans and leases. Both are dollar amounts in thousands, so their units cancel. Multiplying by 100 expresses the ratio in percent.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>Run the program in a Python environment with <code>requests</code> and <code>pandas</code> installed. The first package retrieves the response; the second puts the observations into a table called a DataFrame. The other requested fields are available for further checks: <code>LNLSGR</code> contains gross loans and leases, net of unearned income, while <code>NCLNLSR</code> and <code>LNATRESR</code> are the reported noncurrent-loan and allowance percentages.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://api.fdic.gov/banks/financials"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"filters"</span>: <span class="st">"CERT:17159"</span>,            <span class="co"># Bank of Utah</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fields"</span>: <span class="st">"REPDTE,LNLSGR,LNATRESJ,NCLNLS,NCLNLSR,LNATRESR,LNRESNCR"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sort_by"</span>: <span class="st">"REPDTE"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sort_order"</span>: <span class="st">"DESC"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"limit"</span>: <span class="dv">8</span>,                         <span class="co"># the eight most recent quarters</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> requests.get(url, params<span class="op">=</span>params).json()[<span class="st">"data"</span>]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>bank <span class="op">=</span> pd.DataFrame([row[<span class="st">"data"</span>] <span class="cf">for</span> row <span class="kw">in</span> rows])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Check one FDIC ratio by hand: adjusted allowance / non-current loans, in percent</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>bank[<span class="st">"coverage"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> bank[<span class="st">"LNATRESJ"</span>] <span class="op">/</span> bank[<span class="st">"NCLNLS"</span>]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bank[[<span class="st">"REPDTE"</span>, <span class="st">"LNRESNCR"</span>, <span class="st">"coverage"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The request sorts <code>REPDTE</code>, the reporting-period end date, in descending order and keeps eight records. The response’s outer <code>data</code> list contains the observations; each observation has its own <code>data</code> entry holding its fields. The list comprehension extracts those inner records, and pandas arranges them in columns. The calculation then divides the allowance column by the noncurrent-loan column row by row. <code>REPDTE</code> arrives as text in <code>YYYYMMDD</code> form, so 20260630 means June 30, 2026.</p>
+<p>Table B.2 preserves the eight-quarter output recorded on October 19, 2026, rounded to one decimal. Rerunning the rolling query can return newer quarters; on November 30, 2026, its latest record was September 2026, so the September 2024 observation no longer appeared among the first eight. To select the displayed dates, change the filter to <code>CERT:17159 AND REPDTE:[20240930 TO 20260630]</code>. The date limits are inclusive. A fixed date range preserves the periods, though banks can subsequently revise their filings.</p>
+<p>For the displayed window, the hand calculation matches <code>LNRESNCR</code> whenever noncurrent loans are positive. In September 2024, Bank of Utah had no noncurrent loans, so pandas returns <code>inf</code> while the FDIC field reports zero, the case Chapter 7, Section 7 described. The ratio is undefined when its denominator is zero; neither display is a measure of unlimited protection. Exclude or separately label that observation when summarizing coverage across banks.</p>
+<p>To extend the program to peers, list their certificate numbers and retrieve each bank’s records. For each matching date, calculate the median using observations with a reported allowance and a positive noncurrent-loan denominator. Exclude missing inputs and zero denominators, but retain a zero allowance divided by positive noncurrent loans: that coverage ratio is genuinely zero. Chapter 7 explains how to choose the group and interpret its comparison chart. The FRED API in Appendix A, Section 7 follows the same request-and-response pattern, though its parameters differ and it requires a key.</p>
+<table class="caption-top table">
+<caption><strong>Table B.2. BankFind API Output.</strong> The hand calculation matches the FDIC’s coverage ratio when noncurrent loans are positive. With a zero denominator, coverage is undefined.</caption>
+<thead>
+<tr class="header">
+<th><code>REPDTE</code></th>
+<th><code>LNRESNCR</code> (FDIC)</th>
+<th><code>coverage</code> (hand)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20260630</td>
+<td>792.4</td>
+<td>792.4</td>
+</tr>
+<tr class="even">
+<td>20260331</td>
+<td>1,353.4</td>
+<td>1,353.4</td>
+</tr>
+<tr class="odd">
+<td>20251231</td>
+<td>447.9</td>
+<td>447.9</td>
+</tr>
+<tr class="even">
+<td>20250930</td>
+<td>71,520.0</td>
+<td>71,520.0</td>
+</tr>
+<tr class="odd">
+<td>20250630</td>
+<td>341.3</td>
+<td>341.3</td>
+</tr>
+<tr class="even">
+<td>20250331</td>
+<td>55,988.3</td>
+<td>55,988.3</td>
+</tr>
+<tr class="odd">
+<td>20241231</td>
+<td>10,628.2</td>
+<td>10,628.2</td>
+</tr>
+<tr class="even">
+<td>20240930</td>
+<td>0.0</td>
+<td>inf</td>
+</tr>
+</tbody>
+</table>
+<p><em>Source: FDIC BankFind API, Bank of Utah (certificate 17159), run 2026-10-19; values rounded to one decimal. Rerunning the program later returns newer quarters.</em></p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Federal Deposit Insurance Corporation, <a href="https://api.fdic.gov/banks/docs"><em>BankFind Suite—API Documentation</em></a>. The API provides publicly available institution and financial data. FFIEC’s <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/Technical%20Information.pdf"><em>UBPR Technical Information</em></a>, p.&nbsp;9, identifies quarterly Call Reports as its financial-data source. Published financial information should not be read as the complete set of supervisory information collected about a bank.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>FDIC, <a href="https://api.fdic.gov/banks/docs/All%20Financial%20Reports.xlsx">common financial reports and variable definitions</a>, <code>DEPINS</code>, and <a href="https://api.fdic.gov/banks/docs/risview_properties.yaml">financial field definitions</a>, <code>DEP</code> and <code>ESTINS</code>. The documented insured percentage uses 100 * DEPINS / (DEPBEFEX - DEPALLEX), with deposit liabilities before exclusions less allowable exclusions in the denominator. It should not automatically be treated as 100 * DEPINS / DEP.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>FFIEC, <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/Technical%20Information.pdf"><em>UBPR User’s Guide: Technical Information</em>, April 2026</a>, primary peer-group criteria, peer averages and percentile rankings, pp.&nbsp;10–15. The Capital Analysis discussion, pp.&nbsp;22–23, also explains the reporting distinction for banks electing the Community Bank Leverage Ratio framework.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>FFIEC, <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/FFIEC%20UBPR%20User%20Guide%20Summary%20Ratios--Page%201_2026-11-18.PDF"><em>UBPR User’s Guide: Summary Ratios—Page 1</em>, November 18, 2026</a>, UBPRE019, UBPRE022, UBPRE395 and UBPR7414. Noncurrent loans include loans 90 days or more past due and still accruing as well as nonaccrual loans; the ACL/nonaccrual ratio uses only the latter group.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>FFIEC, <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/FFIEC%20UBPR%20User%20Guide%20Interest%20Rate%20Risk%20Analysis--Page%209_2026-11-18.PDF"><em>Interest Rate Risk Analysis—Page 9</em>, November 18, 2026</a>, UBPRPY79 and UBPRPY81 and their components; <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/FFIEC%20UBPR%20User%20Guide%20Interest%20Rate%20Risk%20Analysis--Page%209A_2026-11-18.PDF"><em>Page 9A</em></a>, UBPRPY83 and UBPRPY84, for securities gains/losses relative to Tier 1 capital.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Federal Financial Institutions Examination Council, <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v179/FFIEC%20UBPR%20User%20Guide%20Summary%20Ratios--Page%201_2026-02-26.PDF"><em>UBPR User’s Guide: Summary Ratios—Page 1</em>, February 26, 2026</a>, margin analysis, especially UBPRE018. The <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/FFIEC%20UBPR%20User%20Guide%20Summary%20Ratios--Page%201_2026-11-18.PDF">November 18, 2026 version</a> retains tax-equivalent net interest income over average earning assets. FDIC’s <a href="https://api.fdic.gov/banks/docs/All%20Financial%20Reports.xlsx">common financial reports and variable definitions</a>, entry <code>NIMY</code>, define its ordinary margin using annualized interest income less interest expense over average earning assets.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>FFIEC, <a href="https://cdr.ffiec.gov/CDRDownload/CDR/UserGuide/v191/FFIEC%20UBPR%20User%20Guide%20Liquidity%20%26%20Funding--Page%2010_2026-11-18.PDF"><em>Liquidity &amp; Funding—Page 10</em>, November 18, 2026</a>, UBPRQE32, using Call Report Schedule RC-O memorandum item 2. The denominator is total assets, and reporting availability depends on the bank.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>FDIC, <a href="https://api.fdic.gov/banks/docs/risview_properties.yaml">financial field definitions</a>, entries <code>CERT</code>, <code>REPDTE</code>, <code>LNATRESJ</code>, <code>NCLNLS</code> and <code>LNRESNCR</code>, and <a href="https://api.fdic.gov/banks/docs/swagger.yaml">OpenAPI specification</a>, <code>/financials</code>. The formula identifies the numerator and denominator; a reported zero when the denominator is zero should be interpreted separately from a measured coverage ratio. FDIC’s <a href="https://banks.data.fdic.gov/bankfind-suite/financialreporting/report">Financial/Regulatory Search &amp; Reporting</a> identifies dollar values in thousands of U.S. dollars.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* Book template behavior (included on every page by _quarto.yml; styles in styles.scss).
+
+   1. Section numbers in headings ("5.3") get their own color.
+
+   2. Figures (.mbfig, written by tools/md_to_qmd.py): the bold "Figure N.N. Title." moves above
+
+      the figure as a label and headline (with the .fig-sub subtitle under it), the "Source:"
+
+      sentence becomes a footer line.
+
+   3. Tables: the caption gets the same label-and-headline header; number columns align right.
+
+   4. Narrow charts (phones, narrow windows): legend under the plot, fewer ticks, smaller type,
+
+      no range slider. The original settings come back when the chart widens again.
+
+   5. Printing: charts redraw at the printed width without range buttons (print styles in styles.scss). */
+
+(function () {
+
+  "use strict";
+
+
+
+  function sectionNumbers() {
+
+    document.querySelectorAll("main h2").forEach(function (h) {
+
+      var t = h.firstChild;
+
+      if (!t || t.nodeType !== 3) return;
+
+      var m = t.nodeValue.match(/^(\s*(?:\d+|[A-Z])\.\d+)\s+/);
+
+      if (!m) return;
+
+      var span = document.createElement("span");
+
+      span.className = "sec-num";
+
+      span.textContent = m[1].trim();
+
+      t.nodeValue = t.nodeValue.slice(m[0].length);
+
+      h.insertBefore(document.createTextNode(" "), t);
+
+      h.insertBefore(span, h.firstChild);
+
+    });
+
+  }
+
+
+
+  /* Quarto writes an appendix title as one string ("Appendix A — Using FRED"); split it into the
+
+     same label + title spans a chapter gets, so it takes the "APPENDIX A" label style. */
+
+  function appendixClass() {
+
+    var s = document.querySelector("#title-block-header h1.title .quarto-section-identifier");
+
+    var m = s && !s.querySelector(".chapter-number") && s.textContent.match(/^Appendix ([A-Z])\s+—\s+(.+)$/);
+
+    if (!m) return;
+
+    s.innerHTML = "";
+
+    var n = document.createElement("span"), t = document.createElement("span");
+
+    n.className = "chapter-number"; n.textContent = m[1];
+
+    t.className = "chapter-title"; t.textContent = m[2];
+
+    s.appendChild(n); s.appendChild(t);
+
+    document.body.classList.add("mb-appendix");
+
+  }
+
+
+
+  var SOURCE = /(^|[.)]\s+)((?:Sources?|Data|Images?|Photos?):\s)/;
+
+
+
+  /* A caption is either one <p class="fig-caption"> or a <div class="fig-caption"> of <p>s. */
+
+  function paras(cap) {
+
+    var ps = cap.querySelectorAll(":scope > p");
+
+    return ps.length ? Array.prototype.slice.call(ps) : [cap];
+
+  }
+
+
+
+  function splitSource(capEl) {
+
+    var cap = paras(capEl).pop();
+
+    if (cap.querySelector(".fig-source")) return;
+
+    var nodes = cap.childNodes;
+
+    for (var i = nodes.length - 1; i >= 0; i--) {
+
+      var n = nodes[i];
+
+      if (n.nodeType !== 3) continue;
+
+      var m = n.nodeValue.match(SOURCE);
+
+      if (!m) continue;
+
+      var at = m.index + m[1].length;
+
+      var rest = n.splitText(at);
+
+      var span = document.createElement("span");
+
+      span.className = "fig-source";
+
+      cap.insertBefore(span, rest);
+
+      while (span.nextSibling) span.appendChild(span.nextSibling);
+
+      n.nodeValue = n.nodeValue.replace(/\s+$/, "");
+
+      return;
+
+    }
+
+  }
+
+
+
+  function figures() {
+
+    document.querySelectorAll(".fig-caption").forEach(splitSource);
+
+    document.querySelectorAll(".mbfig").forEach(function (fig) {
+
+      var caps = fig.querySelectorAll(".fig-caption");
+
+      if (caps.length === 1) {
+
+        var box = caps[0], cap = paras(box)[0], b = cap.firstElementChild;
+
+        var lead = cap.firstChild && cap.firstChild.nodeType === 3 ? cap.firstChild.nodeValue.trim() : "";
+
+        if (b && /^(B|STRONG)$/.test(b.tagName) && !lead && /^(Figure|Table)\s/.test(b.textContent)) {
+
+          /* "Figure 2.3. Money surged." becomes a small "Figure 2.3" label over the headline;
+
+             a [subtitle]{.fig-sub} in the caption (the measure and its units) goes under it. */
+
+          var title = document.createElement("div");
+
+          title.className = "fig-title";
+
+          var parts = b.innerHTML.match(/^((?:Figure|Table)\s+[\w.]*\w)\.\s*([\s\S]*)$/);
+
+          if (parts) {
+
+            var head = parts[2].replace(/\.\s*$/, "");
+
+            title.innerHTML = '<span class="fig-num">' + parts[1] + "</span>" +
+
+              (head ? '<span class="fig-head">' + head + "</span>" : "");
+
+          } else {
+
+            title.innerHTML = b.innerHTML;
+
+          }
+
+          var sub = box.querySelector(".fig-sub");
+
+          if (sub) title.appendChild(sub);
+
+          b.remove();
+
+          if (cap.firstChild && cap.firstChild.nodeType === 3)
+
+            cap.firstChild.nodeValue = cap.firstChild.nodeValue.replace(/^\s+/, "");
+
+          if (!cap.textContent.trim()) cap.remove();
+
+          if (!box.textContent.trim()) box.remove();
+
+          fig.insertBefore(title, fig.firstChild);
+
+        }
+
+      }
+
+    });
+
+  }
+
+
+
+  /* ---- tables ------------------------------------------------------------------- */
+
+  /* Caption "Table 7.1. Title. Note." becomes a label, a headline, and the note, styled like a
+
+     figure header. A column whose cells are mostly numbers ($1.2, 4.5%, (0.3), 12 bp) is marked
+
+     .num so it aligns right; columns with an explicit alignment in the Markdown keep it. */
+
+  var NUMBER = /^[\s$€£¥+\-−–(]*\d[\d,.]*\s*(%|bp|x|percent|trillion|billion|million)?\)?\s*$/i;
+
+
+
+  function tables() {
+
+    document.querySelectorAll("main table").forEach(function (t) {
+
+      if (t.closest(".tacct, .ubpr, .dtable") || t.classList.contains("dtable")) return;
+
+      var cap = t.querySelector(":scope > caption"), b = cap && cap.firstElementChild;
+
+      if (b && /^(B|STRONG)$/.test(b.tagName)) {
+
+        var m = b.innerHTML.match(/^(Table\s+[\w.]*\w)\.\s*([\s\S]*)$/);
+
+        if (m) {
+
+          var num = document.createElement("span"), head = document.createElement("span");
+
+          num.className = "fig-num"; num.innerHTML = m[1];
+
+          head.className = "fig-head"; head.innerHTML = m[2].replace(/\.\s*$/, "");
+
+          cap.insertBefore(num, b); cap.insertBefore(head, b); b.remove();
+
+          cap.classList.add("mb-cap");
+
+        }
+
+      }
+
+      var rows = Array.prototype.slice.call(t.querySelectorAll(":scope > tbody > tr"));
+
+      if (!rows.length) return;
+
+      var cols = rows[0].children.length;
+
+      for (var c = 1; c < cols; c++) {   /* the first column holds row labels */
+
+        var cells = rows.map(function (r) { return r.children[c]; }).filter(Boolean);
+
+        var filled = cells.filter(function (td) { return td.textContent.trim() && !/^[–—-]$/.test(td.textContent.trim()); });
+
+        if (!filled.length || cells.some(function (td) { return td.style.textAlign; })) continue;
+
+        var nums = filled.filter(function (td) { return NUMBER.test(td.textContent); }).length;
+
+        if (nums / filled.length < 0.75) continue;
+
+        cells.forEach(function (td) { td.classList.add("num"); });
+
+        var th = t.querySelector(":scope > thead > tr:last-child > :nth-child(" + (c + 1) + ")");
+
+        if (th && !th.style.textAlign) th.classList.add("num");
+
+      }
+
+    });
+
+  }
+
+
+
+  /* Keep wide tables inside the page, with a readable caption and a fixed row label.
+
+     Desktop captions and table formatting are unchanged. The real caption stays in
+
+     the table for assistive technology; the phone copy is visual only. */
+
+  function scrollableTables() {
+
+    var serial = 0;
+
+    document.querySelectorAll("main table").forEach(function (table) {
+
+      if (table.closest(".tacct, .mb-table-scroll")) return;
+
+      var shell = document.createElement("div"), scroll = document.createElement("div");
+
+      shell.className = "mb-table-shell";
+
+      scroll.className = "mb-table-scroll";
+
+      table.before(shell);
+
+      shell.appendChild(scroll);
+
+      scroll.appendChild(table);
+
+      var caption = table.querySelector(":scope > caption");
+
+      if (caption) {
+
+        var copy = document.createElement("div");
+
+        copy.className = "mb-table-caption" + (caption.classList.contains("mb-cap") ? " mb-cap" : "");
+
+        copy.innerHTML = caption.innerHTML;
+
+        copy.setAttribute("aria-hidden", "true");
+
+        copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+
+        shell.insertBefore(copy, scroll);
+
+      }
+
+      var cue = document.createElement("div");
+
+      cue.className = "mb-table-cue";
+
+      cue.id = "mb-table-cue-" + (++serial);
+
+      cue.textContent = "Swipe or scroll to compare all columns";
+
+      shell.insertBefore(cue, scroll);
+
+      function measure() {
+
+        // Measure without the mobile minimum first so widening the window restores the table.
+
+        shell.classList.remove("is-wide");
+
+        var wide = table.scrollWidth > scroll.clientWidth + 1;
+
+        shell.classList.toggle("is-wide", wide);
+
+        if (wide) {
+
+          scroll.tabIndex = 0;
+
+          scroll.setAttribute("role", "region");
+
+          scroll.setAttribute("aria-label", (caption ? caption.textContent.trim() : "Comparison table") + ", horizontally scrollable");
+
+        } else {
+
+          scroll.removeAttribute("tabindex");
+
+          scroll.removeAttribute("role");
+
+          scroll.removeAttribute("aria-label");
+
+        }
+
+      }
+
+      new ResizeObserver(measure).observe(shell);
+
+      measure();
+
+    });
+
+  }
+
+
+
+  /* ---- Plotly on phones ---------------------------------------------------------- */
+
+  var NARROW = 700;   /* chart width in px below which the narrow layout applies */
+
+
+
+  function phoneLayout(gd) {
+
+    var L = gd.layout || {}, upd = {};
+
+    var legendTraces = (gd.data || []).filter(function (t) { return t.showlegend !== false && t.name; });
+
+    if (L.showlegend !== false && legendTraces.length > 1) {
+
+      upd.legend = { orientation: "h", x: 0, xanchor: "left", y: -0.14, yanchor: "top", font: { size: 12 } };
+
+    }
+
+    var base = (L.font && L.font.size) || 14;
+
+    upd["font.size"] = Math.min(base, 12);
+
+    Object.keys(gd._fullLayout || {}).forEach(function (k) {
+
+      if (!/^[xy]axis\d*$/.test(k)) return;
+
+      upd[k + ".tickfont.size"] = 11;
+
+      upd[k + ".title.font.size"] = 12;
+
+      if (k[0] === "x") {
+
+        upd[k + ".nticks"] = 5;
+
+        if (gd._fullLayout[k].rangeslider && gd._fullLayout[k].rangeslider.visible)
+
+          upd[k + ".rangeslider.visible"] = false;
+
+      }
+
+    });
+
+    (L.annotations || []).forEach(function (a, i) {
+
+      var s = (a.font && a.font.size) || base;
+
+      upd["annotations[" + i + "].font.size"] = Math.min(s, 11);
+
+    });
+
+    return upd;
+
+  }
+
+
+
+  function snapshot(gd, keys) {
+
+    var orig = {};
+
+    keys.forEach(function (k) {
+
+      var v = k.split(/\.|\[|\]\.?/).filter(Boolean).reduce(function (o, p) {
+
+        return o == null ? undefined : o[p];
+
+      }, gd.layout);
+
+      orig[k] = v === undefined ? null : JSON.parse(JSON.stringify(v));
+
+    });
+
+    return orig;
+
+  }
+
+
+
+  function adapt() {
+
+    if (!window.Plotly) return;
+
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+
+      if (!gd._fullLayout || gd.closest(".qsec, .dash-hero")) return;   /* the dashboard lays out its own charts */
+
+      var narrow = gd.offsetWidth < NARROW;
+
+      if (narrow && !gd._mbOrig) {
+
+        var upd = phoneLayout(gd);
+
+        gd._mbOrig = snapshot(gd, Object.keys(upd));
+
+        Plotly.relayout(gd, upd);
+
+      } else if (!narrow && gd._mbOrig) {
+
+        var back = gd._mbOrig;
+
+        gd._mbOrig = null;
+
+        Plotly.relayout(gd, back);
+
+      }
+
+    });
+
+  }
+
+
+
+  function ready(fn) {
+
+    if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn);
+
+  }
+
+
+
+  /* ---- Plotly in print ----------------------------------------------------------- */
+
+  /* Printing doesn't resize charts, so they would keep their screen width. Before printing,
+
+     each chart is redrawn at the printed column's width with no range buttons or slider;
+
+     after printing, its screen settings come back. */
+
+  var PRINT_WIDTH = 680;   /* letter page minus the @page margins in styles.scss, in CSS px */
+
+
+
+  function beforePrint() {
+
+    document.querySelectorAll("details.chapter-goals:not([open])").forEach(function (goals) {
+
+      goals.dataset.mbPrintOpen = "true";
+
+      goals.open = true;
+
+    });
+
+    if (!window.Plotly) return;
+
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+
+      if (!gd._fullLayout || gd._mbPrint) return;
+
+      var upd = { width: Math.min(PRINT_WIDTH, gd._fullLayout.width || PRINT_WIDTH) };
+
+      Object.keys(gd._fullLayout).forEach(function (k) {
+
+        if (!/^xaxis\d*$/.test(k)) return;
+
+        if (gd._fullLayout[k].rangeslider && gd._fullLayout[k].rangeslider.visible) upd[k + ".rangeslider.visible"] = false;
+
+        if (gd._fullLayout[k].rangeselector && gd._fullLayout[k].rangeselector.visible) upd[k + ".rangeselector.visible"] = false;
+
+      });
+
+      gd._mbPrint = snapshot(gd, Object.keys(upd));
+
+      Plotly.relayout(gd, upd);
+
+    });
+
+  }
+
+
+
+  function afterPrint() {
+
+    document.querySelectorAll("details[data-mb-print-open]").forEach(function (goals) {
+
+      goals.open = false;
+
+      delete goals.dataset.mbPrintOpen;
+
+    });
+
+    if (!window.Plotly) return;
+
+    document.querySelectorAll(".js-plotly-plot").forEach(function (gd) {
+
+      if (!gd._mbPrint) return;
+
+      var back = gd._mbPrint;
+
+      gd._mbPrint = null;
+
+      Plotly.relayout(gd, back);
+
+    });
+
+  }
+
+
+
+  ready(function () {
+
+    sectionNumbers();
+
+    appendixClass();
+
+    figures();
+
+    tables();
+
+    scrollableTables();
+
+  });
+
+  window.addEventListener("load", adapt);
+
+  var timer;
+
+  window.addEventListener("resize", function () {
+
+    if (window.matchMedia("print").matches) return;
+
+    clearTimeout(timer); timer = setTimeout(adapt, 200);
+
+  });
+
+  window.addEventListener("beforeprint", beforePrint);
+
+  window.addEventListener("afterprint", afterPrint);
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/appA-using-fred.html" class="pagination-link" aria-label="Using FRED">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Using FRED</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/appC-reading-the-economy.html" class="pagination-link" aria-label="Reading the Economy">
+        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Reading the Economy</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

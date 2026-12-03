@@ -1,0 +1,6 @@
+{
+  "_comment": "Draft code spans -> LaTeX for md_to_qmd.py. 'display' entries are whole-line formulas; 'inline' entries are replaced inside sentences, longest first.",
+  "display": {
+    "dollar interest rate − foreign interest rate ≈ expected depreciation of the dollar": "\\text{dollar interest rate} - \\text{foreign interest rate} \\approx \\text{expected depreciation of the dollar}"
+  }
+}

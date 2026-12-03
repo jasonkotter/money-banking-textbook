@@ -1,0 +1,470 @@
+/*-- scss:defaults --*/
+@import "tokens";
+
+$font-family-sans-serif: $mb-font;
+$font-size-root: 18px;
+$primary: $mb-teal;
+$body-color: $mb-text;
+$body-bg: $mb-surface;
+$headings-color: $mb-ink;
+$headings-font-weight: 600;
+$headings-font-family: unquote("'Source Serif 4', Georgia, 'Times New Roman', serif");  // unquote: Sass drops quotes, and the name has a digit
+$link-color: $mb-teal-deep;
+$border-color: $mb-line;
+$text-muted: $mb-muted;
+$code-color: $mb-copper-deep;
+$table-border-color: $mb-line;
+$sidebar-bg: $mb-surface;
+$sidebar-fg: $mb-ink-2;
+$sidebar-hl: $mb-teal-deep;
+$toc-color: $mb-ink-2;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap');
+@include mb-root-vars;
+
+main p { line-height: 1.65; }
+/* Reading measure: running text stops near 75 characters; figures, tables, and boxes use the full column. */
+main > p, main > ul, main > ol, main > blockquote,
+main section > p, main section > ul, main section > ol, main section > blockquote,
+.formal-setup > p, .big-idea p { max-width: 38rem; }
+
+.colab-row { margin: 0.5rem 0 1.5rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.colab-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border: 1px solid $mb-line-strong; border-radius: $mb-radius; padding: .3rem .7rem;
+  font-size: .9rem; color: $mb-ink-2; text-decoration: none; background: $mb-surface;
+}
+.colab-note { font-size: .8rem; color: $mb-ink-3; }
+
+/* T-accounts */
+.taccts { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; margin: 1rem 0 .25rem; }
+.tacct { min-width: 250px; flex: 1 1 250px; max-width: 360px; font-size: .92rem; }
+.tacct h5 { text-align: center; font-size: .95rem; font-weight: 700; margin: 0 0 .25rem; }
+.tacct .cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid $mb-text; }
+.tacct .cols > div { padding: .35rem .5rem; }
+.tacct .cols > div:first-child { border-right: 2px solid $mb-text; }
+.tacct .hd { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: $mb-muted; margin-bottom: .2rem; }
+.tacct .row { display: flex; justify-content: space-between; gap: .5rem; padding: .1rem 0; }
+.tacct .row > span:last-child { white-space: nowrap; }
+.tacct .up { color: $mb-green; font-weight: 600; }
+.tacct .down { color: $mb-red; font-weight: 600; }
+.tacct .total { border-top: 1px solid $mb-line-strong; margin-top: .25rem; padding-top: .2rem; font-weight: 600; }
+.tacct .big { font-size: 1.02rem; font-weight: 600; }
+
+/* base vs money bars */
+.mbars { max-width: 620px; margin: 1rem auto .25rem; font-size: .92rem; }
+.mbars .lbl { font-weight: 700; margin: .6rem 0 .25rem; }
+.mbars .bar { display: flex; gap: 2px; }
+.mbars .seg { padding: .55rem .6rem; border-radius: 4px; color: #fff; }
+.seg.cur { background: $mb-muted; flex: 0 0 34%; }
+.seg.res { background: $mb-teal; flex: 1; }
+.seg.dep { background: $mb-copper; flex: 1; }
+.mbars .who { font-size: .8rem; color: $mb-muted; margin-top: .2rem; }
+
+.fig-caption { font-size: .9rem; line-height: 1.5; color: $mb-ink-2; text-align: left; margin: .5rem 0 1.5rem; }
+.fig-caption b { color: $mb-ink; }
+/* photo figures (snippets in _figures/chNN/ with images in img/) */
+.photo { max-width: 640px; margin: 1rem auto .25rem; }
+.photo img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.photo.photo-narrow { max-width: 440px; }
+.photo.photo-row { max-width: 720px; }
+.photo.photo-stack { max-width: 560px; }
+.photo.photo-stack p + p { margin-top: .6rem; }
+.photo .quarto-layout-row { align-items: center; }
+.photo p { margin: 0; }
+
+/* open draft items, visible in preview builds */
+.verify { background: $mb-yellow-wash; color: #7A5A12; font-weight: 600; font-size: .85em; padding: 0 .3em; border-radius: 3px; }
+
+/* SVG diagrams: one wrapper, classes for every shape so the theme lives here */
+.dg { max-width: 760px; margin: 1rem auto .25rem; }
+.dg svg { width: 100%; height: auto; display: block; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+.dg text { fill: $mb-text; font-size: 15px; }
+.dg .sm { font-size: 13px; fill: $mb-muted; }
+.dg .xs { font-size: 11.5px; fill: $mb-muted; }
+.dg .b { font-weight: 700; }
+.dg .ctr { text-anchor: middle; }
+.dg .end { text-anchor: end; }
+.dg .node { fill: $mb-surface; stroke: $mb-text; stroke-width: 1.5; }
+.dg .node.blue { fill: $mb-teal-wash; stroke: $mb-teal; }
+.dg .node.orange { fill: $mb-copper-wash; stroke: $mb-copper; }
+.dg .node.gray { fill: $mb-sunk; stroke: $mb-ink-3; }
+.dg .node.green { fill: $mb-green-wash; stroke: $mb-green; }
+.dg .node.red { fill: $mb-red-wash; stroke: $mb-red; }
+.dg .node.dash, .dg .edge.dash { stroke-dasharray: 5 4; }
+.dg .edge { stroke: $mb-text; stroke-width: 1.6; fill: none; }
+.dg .edge.blue { stroke: $mb-teal; }
+.dg .edge.orange { stroke: $mb-copper; }
+.dg .edge.gray { stroke: $mb-line-strong; }
+.dg .edge.thick { stroke-width: 3; }
+.dg .ah { fill: $mb-text; }
+.dg .ah.blue { fill: $mb-teal; }
+.dg .ah.orange { fill: $mb-copper; }
+.dg .ah.gray { fill: $mb-line-strong; }
+.dg .fill-blue { fill: $mb-teal; } .dg .fill-orange { fill: $mb-copper; } .dg .fill-gray { fill: $mb-line-strong; }
+.dg .t-blue { fill: $mb-teal-deep; } .dg .t-orange { fill: $mb-copper-deep; } .dg .t-green { fill: $mb-green; } .dg .t-red { fill: $mb-red; }
+.dg .panel-title { font-size: 16px; font-weight: 700; }
+
+/* card grids for concept diagrams */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; margin: 1rem 0 .25rem; }
+.card { border: 1px solid $mb-line; border-top: 3px solid $mb-teal; border-radius: 0; padding: .7rem .85rem; background: $mb-card; font-size: .92rem; }
+.card.orange { border-top-color: $mb-copper; } .card.aqua { border-top-color: $mb-sage-line; } .card.gray { border-top-color: $mb-ink-3; }
+.card h5 { font-size: 1rem; font-weight: 700; margin: 0 0 .4rem; }
+.card .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: $mb-muted; margin-top: .45rem; }
+.card p { margin: 0; line-height: 1.45; }
+
+/* rating tables */
+.rate-strong { color: $mb-green; font-weight: 600; } .rate-mod { color: #7A5A12; } .rate-weak { color: $mb-red; font-weight: 600; }
+
+/* quantity-theory equation */
+.mvpy { margin: 1rem 0 .25rem; }
+.mvpy .eq { text-align: center; font-size: 2.2rem; font-weight: 700; letter-spacing: .05em; margin-bottom: .4rem; font-family: "Cambria Math", Cambria, Georgia, serif; }
+.mvpy .v.m { color: $mb-teal; } .mvpy .v.vv { color: $mb-muted; } .mvpy .v.p { color: $mb-copper; } .mvpy .v.y { color: $mb-green; }
+.mvpy .who, .nest .note { font-size: .82rem; color: $mb-muted; margin-top: .4rem; text-align: center; }
+
+/* nested money aggregates */
+.nest { max-width: 640px; margin: 1rem auto .25rem; font-size: .92rem; }
+.nest .lvl { border: 2px solid; border-radius: $mb-radius; padding: .5rem .7rem .6rem; }
+.nest .m2 { border-color: $mb-copper; background: $mb-copper-wash; }
+.nest .m1 { border-color: $mb-teal; background: $mb-teal-wash; }
+.nest .cur { border-color: $mb-muted; background: #fff; text-align: center; }
+.nest .tag { font-weight: 700; margin-bottom: .35rem; }
+.nest .add { margin-top: .45rem; }
+
+/* numbered steps and flows */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: .6rem; margin: 1rem 0 .25rem; }
+.step { border: 1px solid $mb-line; border-radius: $mb-radius; padding: .6rem .7rem; background: $mb-surface; font-size: .86rem; }
+.step .n { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: $mb-teal; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: .3rem; }
+.step.orange .n { background: $mb-copper; } .step.gray .n { background: $mb-ink-3; }
+.step h5 { font-size: .95rem; font-weight: 700; margin: 0 0 .25rem; }
+.step p { margin: 0; line-height: 1.4; }
+/* UBPR page schematic */
+.ubpr { margin: 1rem 0 .25rem; font-size: .85rem; }
+.ubpr .cover { border: 1px solid $mb-line-strong; border-radius: 6px 6px 0 0; background: $mb-sunk; padding: .4rem .6rem; }
+.ubpr table { width: 100%; border-collapse: collapse; margin: 0; font-size: .8rem; }
+.ubpr th, .ubpr td { border: 1px solid $mb-line; padding: .25rem .35rem; text-align: center; }
+.ubpr td:first-child, .ubpr th:first-child { text-align: left; }
+.ubpr thead th { background: $mb-teal-wash; }
+.ubpr tr.sub th { background: #F1F6F4; font-weight: 600; font-size: .72rem; }
+.ubpr td { color: $mb-ink-3; }
+.ubpr td:first-child { color: $mb-teal-deep; }
+.ubpr .mark { display: inline-block; width: 1.2rem; height: 1.2rem; line-height: 1.2rem; border-radius: 50%; background: $mb-copper; color: #fff; font-size: .7rem; font-weight: 700; text-align: center; margin-left: .3rem; }
+.ubpr .pop { font-size: .7rem; color: $mb-muted; border: 1px dashed $mb-ink-3; border-radius: 4px; padding: 0 .3rem; margin-left: .3rem; }
+.ubpr .keys { margin: .6rem 0 .4rem 1.2rem; padding: 0; }
+.ubpr .keys li { margin: .15rem 0; }
+.ubpr .tails { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .4rem; border-top: 1px solid $mb-line-strong; padding-top: .4rem; }
+.ubpr .good { color: $mb-green; font-weight: 600; } .ubpr .neither { color: $mb-copper-deep; font-weight: 600; }
+
+.step .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: $mb-muted; margin-top: .4rem; }
+
+
+/* ==================================================================================
+   Book template: page, chapter opening, recurring boxes, end matter, figures.
+   Markup comes from tools/md_to_qmd.py; behavior from assets/book.js.
+   ================================================================================== */
+
+/* ---- type and page ---------------------------------------------------------------- */
+main h2 {
+  font-size: 1.65rem; font-weight: 600; letter-spacing: -.005em; line-height: 1.25;
+  border-bottom: 0; padding-bottom: 0; margin-top: 3rem; margin-bottom: .9rem;
+}
+main h2 .sec-num { color: $mb-copper; font-variant-numeric: tabular-nums; margin-right: .45rem; }
+main h3 { font-size: 1.2rem; font-weight: 700; margin-top: 2rem; }
+main a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+main strong { color: $mb-ink; }
+
+/* the chapter title: "CHAPTER 5" label above a large title */
+#title-block-header { margin-bottom: 1.5rem; }
+#title-block-header h1.title { font-size: 0; color: $mb-ink; }   /* hides Quarto's &nbsp; between number and title */
+#title-block-header h1.title .chapter-title, #title-block-header h1.title:not(:has(.chapter-title)) {
+  font-size: clamp(2rem, 4.2vw, 2.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1;
+}
+#title-block-header h1.title .chapter-number {
+  display: block; font-family: $mb-font; font-size: .8rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: $mb-teal-deep; margin-bottom: .55rem; line-height: 1;
+}
+#title-block-header h1.title .chapter-number::before { content: "Chapter "; }
+body.mb-appendix #title-block-header h1.title .chapter-number::before { content: "Appendix "; }
+
+/* sidebar: numbered chapters, quieter type */
+.sidebar-navigation .sidebar-item { font-size: .9rem; }
+.sidebar-navigation .sidebar-item-text { line-height: 1.3; }
+.sidebar-navigation .menu-text:has(.chapter-number) { display: flex; gap: .4rem; font-size: 0; }   /* hanging indent; drops the &nbsp; */
+.sidebar-navigation .menu-text .chapter-number, .sidebar-navigation .menu-text .chapter-title { font-size: .9rem; }
+.sidebar-navigation .chapter-number {
+  flex: 0 0 1.3rem; color: $mb-ink-3; font-variant-numeric: tabular-nums; font-weight: 600;
+}
+.sidebar-navigation .active .chapter-number { color: inherit; }
+.sidebar-navigation a.active { font-weight: 600; }
+.sidebar-title { font-family: $mb-serif; font-weight: 600; color: $mb-ink; letter-spacing: 0; }
+#TOC .nav-link, #quarto-margin-sidebar .nav-link { font-size: .82rem; line-height: 1.3; }
+
+/* shared label style: small-caps kicker */
+.box-label, .end-label, .mf-label {
+  display: block; font-family: $mb-font; font-size: .74rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ---- chapter opening ---------------------------------------------------------------- */
+/* Boxes are set off by rules, not containers: the rule's color says what kind of box it is
+   (teal = core material, copper = the takeaway, ink = formal material), and a hairline closes it. */
+.chapter-goals {
+  border-top: 3px solid $mb-teal; border-bottom: 1px solid $mb-line;
+  padding: .8rem 0 .5rem; margin: 0 0 1rem; font-size: .95rem;
+}
+.chapter-goals .box-label { color: $mb-teal-deep; margin-bottom: .35rem; }
+.chapter-goals p { margin-bottom: .4rem; color: $mb-ink-2; }
+.chapter-goals ul { padding-left: 1.1rem; margin-bottom: .4rem; }
+.chapter-goals li { margin: .2rem 0; line-height: 1.45; }
+.chapter-goals li::marker { color: $mb-teal; }
+details.chapter-goals {
+  border-top: 1px solid $mb-line-strong; border-bottom: 1px solid $mb-line-strong;
+  padding: .75rem 0; margin: 0 0 1.25rem;
+}
+details.chapter-goals > summary { color: $mb-teal-deep; font-weight: 600; }
+details.chapter-goals[open] > summary { margin-bottom: .75rem; }
+/* the one-sentence subtitle under the chapter title: no label, no box */
+.chapter-subtitle { margin: .5rem 0 1.75rem; }
+.chapter-subtitle > p {
+  font-family: $mb-serif; font-size: 1.35rem; font-weight: 400; line-height: 1.4;
+  color: $mb-ink-2; max-width: 36rem; margin: 0;
+}
+@media (max-width: 560px) { .chapter-subtitle > p { font-size: 1.1rem; } }
+
+.chapter-tools { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-start; margin: 0 0 2rem; }
+.chapter-tools .colab-row { margin: 0; }
+
+/* ---- recurring boxes ------------------------------------------------------------------ */
+.big-idea {
+  border-left: 4px solid $mb-copper; border-radius: 0;
+  padding: .3rem 0 .1rem 1.35rem; margin: 2.25rem 0;
+}
+.big-idea h2 {
+  font-family: $mb-font; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: $mb-copper-deep; margin: 0 0 .5rem;
+}
+.big-idea h2 + p, .big-idea > p:first-of-type {
+  font-family: $mb-serif; font-size: 1.22rem; font-weight: 600; color: $mb-ink; line-height: 1.45;
+}
+
+.formal-setup {
+  border-top: 2px solid $mb-text; border-bottom: 1px solid $mb-line;
+  padding: 0 0 .5rem; margin: 2.5rem 0 2rem;
+}
+.formal-setup h2 { margin-top: .9rem; }
+
+.takeaways {
+  border-top: 3px solid $mb-copper; border-bottom: 1px solid $mb-line;
+  padding: 0 0 .5rem; margin: 2rem 0;
+}
+.takeaways h2 { margin-top: 1rem; }
+.takeaways li { margin: .3rem 0; }
+.takeaways li::marker { color: $mb-copper; }
+
+/* worked examples: a teal rule and label above the heading */
+section.worked > h2, h2.worked { border-top: 3px solid $mb-teal; padding-top: .9rem; }
+section.worked > h2::before, h2.worked::before {
+  content: "Worked example"; display: block; font-size: .74rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: $mb-teal-deep; margin-bottom: .3rem; font-family: $mb-font;
+}
+section.worked-case > h2::before, h2.worked-case::before { content: "Worked case"; }
+/* the heading carries only the title, so the table of contents adds the label back */
+#TOC a[href$="-worked-example"]::before { content: "Worked example: "; }
+#TOC a[href$="-worked-case"]::before { content: "Worked case: "; }
+
+/* ---- end of chapter ------------------------------------------------------------------- */
+.chapter-end {
+  background: $mb-sunk; border-radius: $mb-radius-lg; padding: 1.4rem 1.5rem .8rem; margin: 3.5rem 0 1rem;
+}
+.chapter-end .end-label { color: $mb-ink-3; padding-bottom: .6rem; border-bottom: 1px solid $mb-line-strong; }
+.chapter-end h2 { font-size: 1.35rem; margin-top: 2rem; }
+.chapter-end .end-label + section > h2 { margin-top: 1.2rem; }
+.chapter-end .takeaways { margin: 1.75rem 0; }
+
+.myths { display: grid; gap: .75rem; margin: 1rem 0 1.25rem; }
+.myth {
+  background: $mb-card; border: 1px solid $mb-line; border-radius: $mb-radius; padding: .8rem 1.05rem .25rem;
+  font-size: .95rem;
+}
+.myth p { margin-bottom: .55rem; line-height: 1.5; }
+.myth .mf-label { color: $mb-ink-3; margin-bottom: .15rem; }
+.myth .mf-label.fix { color: $mb-teal-deep; margin-top: .25rem; }
+.myth p:nth-of-type(2) { color: $mb-ink-2; font-style: italic; }   /* the misconception itself */
+
+.chapter-end ol { counter-reset: q; list-style: none; padding-left: 0; }
+.chapter-end ol > li {
+  counter-increment: q; position: relative; padding: .7rem .95rem .7rem 3rem; margin: 0 0 .6rem;
+  background: $mb-card; border: 1px solid $mb-line; border-radius: $mb-radius; line-height: 1.5;
+}
+.chapter-end ol > li::before {
+  content: counter(q); position: absolute; left: .95rem; top: .7rem; width: 1.5rem; text-align: right;
+  color: $mb-teal-deep; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* ---- figures: title, figure, caption and source, then the code -------------------------- */
+.mbfig { margin: 2rem 0 2.25rem; display: flex; flex-direction: column; }
+/* In a flex column, a child centered with margin: auto shrinks to its content, and an SVG
+   sized width: 100% then collapses to the 300px browser default. Give every child the full
+   width; max-width and auto margins still center the narrower ones. */
+.mbfig > :where(*) { width: 100%; box-sizing: border-box; }
+/* Header, Economist/FT style: a short teal bar, a small "Figure 2.3" label, the headline (the
+   point of the chart), and a subtitle naming the measure and units. Footer: notes, then the
+   source under a hairline. */
+.mbfig .fig-title { order: -1; color: $mb-ink; margin: 0 0 .75rem; }
+.mbfig .fig-title::before { content: ""; display: block; width: 2.25rem; height: 4px; background: $mb-teal; margin-bottom: .6rem; }
+.mbfig .fig-num {
+  display: block; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: $mb-teal-deep; margin-bottom: .2rem;
+}
+.mbfig .fig-head { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.005em; }
+.mbfig .fig-sub { display: block; font-size: .95rem; color: $mb-ink-2; line-height: 1.4; margin-top: .2rem; }
+.mbfig .fig-caption { margin: .5rem 0 0; font-size: .86rem; color: $mb-ink-2; }
+.mbfig .fig-source {
+  display: block; margin-top: .45rem; padding-top: .4rem; border-top: 1px solid $mb-line;
+  font-size: .78rem; color: $mb-muted;
+}
+.mbfig .cell, .mbfig .cell-output-display { margin-bottom: 0; }
+.js-plotly-plot .modebar-container { display: none !important; }
+/* Plotly's stylesheet puts Open Sans on the chart; text it leaves without a family (panel titles) takes the book's */
+.js-plotly-plot .plotly svg text { font-family: $mb-font; }
+
+/* the generic callouts that remain (draft placeholders) */
+.callout { border-radius: $mb-radius; }
+
+
+/* ---- home page (index.qmd): a white masthead, then the printed contents list ---------- */
+.home-hero {
+  border-top: 4px solid $mb-teal; border-bottom: 1px solid $mb-line;
+  padding: 1.6rem 0 1.7rem; margin: .5rem 0 1.75rem;
+}
+.home-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: $mb-teal-deep; }
+main h2.home-title {
+  color: $mb-ink; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.015em;
+  margin: .55rem 0 .5rem; max-width: 20ch; text-wrap: balance;
+}
+.home-sub { color: $mb-ink-2; margin: 0 0 1.1rem; font-size: 1.05rem; }
+main p.home-lede { font-family: $mb-serif; font-size: 1.25rem; line-height: 1.5; color: $mb-text; max-width: 34rem; margin-bottom: 1.5rem; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.home-actions a { text-decoration: none; font-weight: 600; border-radius: $mb-radius; padding: .55rem 1.15rem; font-size: .98rem; }
+.home-actions .btn-quiet { color: $mb-ink; border: 1px solid $mb-line-strong; }
+.home-actions .btn-quiet:hover { border-color: $mb-teal; color: $mb-teal-deep; }
+
+/* contents list for the printed copy; on screen the sidebar does this job */
+.print-toc { display: none; }
+.print-toc h2 { margin-top: 0; }
+.print-toc h3 { font-size: 1rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: $mb-ink-3; margin: 1.4rem 0 .4rem; }
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { display: flex; gap: .9rem; padding: .45rem 0; border-top: 1px solid $mb-line; }
+.toc-n { flex: 0 0 1.6rem; font-weight: 700; color: $mb-teal-deep; text-align: right; }
+.toc-t { font-family: $mb-serif; font-weight: 600; color: $mb-ink; }
+.toc-sub { display: block; font-family: $mb-font; font-weight: 400; font-size: .88rem; color: $mb-ink-2; line-height: 1.4; margin-top: .1rem; }
+
+
+/* ---- tables: FT style. A bold header over a dark rule, hairlines between rows, a closing
+   rule, no fills or stripes. Number columns align right (book-js marks them .num). The
+   caption takes the figure header: teal bar, "Table N.N" label, headline, then the note. */
+main table.table, main .cell-output-display table, main table:not(.dtable) {
+  --bs-table-bg: transparent; --bs-table-striped-bg: transparent;
+  border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums;
+}
+main table:not(.dtable) > thead > tr > th {
+  background: none; color: $mb-ink; font-weight: 700; border-top: 0;
+  border-bottom: 2px solid $mb-text; padding: .45rem .7rem; vertical-align: bottom; line-height: 1.3;
+}
+main table:not(.dtable) > tbody > tr > * { border-top: 0; border-bottom: 1px solid $mb-line; padding: .45rem .7rem; }
+main table:not(.dtable) > tbody > tr:last-child > * { border-bottom: 1px solid $mb-line-strong; }
+main table:not(.dtable) .num { text-align: right; white-space: nowrap; }
+main table:not(.dtable) > caption {
+  color: $mb-ink-2; font-size: .92rem; text-align: left; caption-side: top; padding: 0 0 .7rem; line-height: 1.4;
+}
+main table > caption.mb-cap::before { content: ""; display: block; width: 2.25rem; height: 4px; background: $mb-teal; margin-bottom: .6rem; }
+main table > caption .fig-num {
+  display: block; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: $mb-teal-deep; margin-bottom: .2rem;
+}
+main table > caption .fig-head { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.3; color: $mb-ink; margin-bottom: .2rem; }
+.tacct table, .ubpr table { font-size: inherit; }
+
+/* Wide tables scroll within the reading column. Captions stay with the page on phones. */
+.mb-table-shell { min-width: 0; max-width: 100%; }
+.mb-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.mb-table-caption, .mb-table-cue { display: none; }
+@media screen and (max-width: 700px) {
+  /* Keep long equations and account entries from widening the page around a table. */
+  main mjx-container[display="true"], main .taccts {
+    max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  }
+  .mb-table-shell.is-wide .mb-table-caption {
+    display: block; font-size: .92rem; color: $mb-ink-2; line-height: 1.4; padding-bottom: .7rem;
+  }
+  .mb-table-caption.mb-cap::before {
+    content: ""; display: block; width: 2.25rem; height: 4px; background: $mb-teal; margin-bottom: .6rem;
+  }
+  .mb-table-caption .fig-num {
+    display: block; font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: $mb-teal-deep; margin-bottom: .2rem;
+  }
+  .mb-table-caption .fig-head {
+    display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.3; color: $mb-ink; margin-bottom: .2rem;
+  }
+  .mb-table-shell.is-wide .mb-table-cue {
+    display: block; font-size: .8rem; color: $mb-teal-deep; font-weight: 600; margin-bottom: .5rem;
+  }
+  .mb-table-shell.is-wide .mb-table-scroll { border-bottom: 1px solid $mb-line-strong; }
+  .mb-table-shell.is-wide table { min-width: 38rem; }
+  .mb-table-shell.is-wide table > caption {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .mb-table-shell.is-wide tr > :first-child:not([colspan]) {
+    position: sticky; left: 0; z-index: 1; background: $mb-surface;
+    min-width: 8rem; box-shadow: 2px 0 0 $mb-line;
+  }
+}
+
+/* code blocks sit on the ivory page */
+div.sourceCode, pre.sourceCode { background: $mb-sunk; border: 0; border-radius: $mb-radius; }
+.callout { box-shadow: none; }
+
+
+/* ---- print: Ctrl+P on a chapter page gives a clean chapter PDF ------------------------
+   Navigation, search, and buttons drop out; the text column takes the page;
+   figures, boxes, and table rows stay whole. book-js redraws Plotly charts at page width
+   without their range buttons while printing. Code shown in the text (Appendix A) stays. */
+@page { size: letter; margin: .75in .7in; }
+@media print {
+  .mb-table-scroll { overflow: visible; }
+  .mb-table-caption, .mb-table-cue { display: none !important; }
+  .mb-table-shell table { min-width: 0; }
+  #quarto-header, #quarto-sidebar, #quarto-sidebar-glass, #quarto-margin-sidebar, #quarto-search,
+  #quarto-search-results, .quarto-secondary-nav, .page-navigation, .nav-footer, #quarto-back-to-top,
+  .chapter-tools, .colab-row, .code-copy-button, .js-plotly-plot .modebar-container {
+    display: none !important;
+  }
+
+  html { font-size: 10.5pt; }
+  body { background: #fff !important; }
+  #quarto-content, #quarto-content > main.content { display: block !important; }
+  main.content { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  main.content > * { max-width: none !important; }
+  /* Keep the colored fills (bars, nodes, card rules) that carry meaning. */
+  main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main a { color: inherit; text-decoration: none; }
+
+  h1, h2, h3, h4, h5, .fig-title, main table > caption {
+    break-after: avoid; page-break-after: avoid; break-inside: avoid;   /* keeps a "Worked example" label with its heading */
+  }
+  p, li { orphans: 3; widows: 3; }
+  .mbfig, .taccts, .tacct, .cards, .card, .steps, .dg, .mbars, .nest, .mvpy, .ubpr, .photo,
+  .myth, .chapter-end ol > li, .big-idea, .chapter-goals, main tr, pre, div.sourceCode {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  main h2 { margin-top: 1.75rem; }
+  .mbfig { margin: 1.25rem 0 1.5rem; }
+  .chapter-end { background: none; padding: 0; border-radius: 0; margin-top: 2rem; }
+
+  /* home page: the contents list replaces the button, and the preface starts on a new page */
+  .home-actions { display: none !important; }
+  .print-toc { display: block; break-after: page; page-break-after: always; }
+  .toc-list li { break-inside: avoid; page-break-inside: avoid; }
+}

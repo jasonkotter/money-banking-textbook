@@ -17,6 +17,10 @@ yellow "Needs verification" flags that mark open items.
 | `data_scripts/` | the scripts that download the FRED and FDIC data the charts use |
 | `styles.scss`, `_tokens.scss`, `assets/`, `dashboard/`, `mb_theme.py` | the book's styling and the Economy Dashboard |
 
+The Economy Dashboard (`dashboard.html`) is rebuilt every morning from fresh FRED data by
+`.github/workflows/dashboard.yml`, which also deploys `docs/` to GitHub Pages. The chapters'
+charts are refreshed with each new edition of the pages, about once a semester.
+
 The downloaded data are not in this repository. The rendered pages in `docs/` already contain
 every chart, and the labs pull live data from FRED and the FDIC each time they run. To
 re-render the book yourself, run the scripts in `data_scripts/` first (they need a free FRED

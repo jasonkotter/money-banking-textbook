@@ -1,0 +1,90 @@
+# Deploy the book to GitHub Pages, with the Economy Dashboard refreshed from live FRED data.
+#
+# The chapters are published as rendered in docs/ (refreshed by hand, about once a semester).
+# Only dashboard.html is re-rendered here: every morning, on every push to main (so each
+# publish_public.py run deploys), and on demand from the Actions tab (Run workflow).
+#
+# Setup, once: Settings > Secrets and variables > Actions > repository secret FRED_API_KEY,
+# and Settings > Pages > Source: GitHub Actions.
+#
+# If the fetch or the render fails, the site still deploys with the dashboard last published
+# in docs/, and the run is marked failed so GitHub emails a notice.
+#
+# Source: site/.github/workflows/dashboard.yml in the course repository; publish_public.py
+# copies it here, so edit it there.
+
+name: Deploy the book and refresh the dashboard
+
+on:
+  schedule:
+    - cron: "23 13 * * *"   # daily at 13:23 UTC: 6:23 am MST, 8:23 am EST (7:23 / 9:23 in summer)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      refreshed: ${{ steps.render.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages (versions match the mb-book env)
+        run: >
+          pip install pandas==3.0.6 numpy==2.5.4 plotly==7.1.0 requests==2.34.2 pyyaml==6.0.3
+          ipykernel==7.4.0 nbclient==0.11.0 nbformat jupyter-client jupyter-core
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.38
+
+      - name: Fetch the dashboard's FRED series
+        id: fetch
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python data_scripts/fetch_data.py --dashboard
+
+      - name: Render the dashboard into docs/
+        id: render
+        if: steps.fetch.outcome == 'success'
+        continue-on-error: true
+        run: |
+          quarto render dashboard.qmd
+          cp _book/dashboard.html docs/dashboard.html
+          cp -r _book/dashboard/. docs/dashboard/
+          cp -r _book/site_libs/. docs/site_libs/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Report a dashboard that did not refresh
+        if: needs.build.outputs.refreshed != 'success'
+        run: |
+          echo "::error::The site deployed, but the dashboard was not refreshed (fetch or render failed; see the build job)."
+          exit 1

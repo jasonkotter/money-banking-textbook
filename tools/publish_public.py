@@ -6,9 +6,14 @@ files from site/ into a separate checkout of the public repository and pushes it
     site/<sources>   -> public repo root (chapters, labs, styles, scripts; no data, no README)
     site/_book/      -> public repo docs/  (GitHub Pages serves main /docs)
     tools/public_README.md -> README.md
+    site/.github/          -> .github/ (the Pages workflow, which refreshes the dashboard daily)
 
 Public repository: https://github.com/jasonkotter/money-banking-textbook
 Local checkout:     <course repo>/public-textbook/  (git-ignored by the course repo)
+
+The public repository deploys docs/ with its own Action (Settings > Pages > Source: GitHub
+Actions), re-rendering only the Economy Dashboard from live FRED data on every push and every
+morning. The chapters stay as rendered here.
 
 Render the book first (tools/quarto.ps1 render site). Then, from the course repo root:
 
@@ -33,7 +38,7 @@ REMOTE = "https://github.com/jasonkotter/money-banking-textbook.git"
 # What goes public from site/. Everything else (data/, _book/ as such, .quarto/, README.md) stays.
 INCLUDE = ["_quarto.yml", "index.qmd", "dashboard.qmd", "_tokens.scss", "styles.scss",
            "mb_theme.py", "environment.yml", "assets", "chapters", "dashboard", "labs",
-           "data_scripts", "tools"]
+           "data_scripts", "tools", ".github"]
 SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", "*.quarto_ipynb*", ".ipynb_checkpoints",
                               "public_README.md", "_inline_*.png")
 PRIVATE_PATHS = re.compile(r"(^|/)(Grades|Exams|Quizzes|Homework|Lectures|Voice|Project Grades)(/|$)"

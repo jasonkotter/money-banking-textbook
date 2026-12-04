@@ -1,8 +1,10 @@
 """Numbers and charts for the online dashboard (site/dashboard.qmd).
 
 Everything here reads the cached FRED CSVs in site/data/fred, so the dashboard is a
-snapshot of the cache and refreshes whenever fetch_data.py runs and the book is rebuilt
-(task A.6's weekly Action). Appendix C documents every indicator, its source, and its
+snapshot of the cache. Locally it refreshes when fetch_data.py runs and the book is rebuilt;
+the published page is re-rendered every morning by the public repository's Action
+(site/.github/workflows/dashboard.yml), which fetches only the series quoted here and in
+dashboard.qmd (fetch_data.py --dashboard), so a new series must also be in series.yaml. Appendix C documents every indicator, its source, and its
 transformation; the series IDs here match it.
 
 The page imports this module, builds the tiles and tables as HTML, and draws the charts
@@ -27,10 +29,16 @@ from mb_theme import TEAL, COPPER, INDIGO, GOLD, PLUM, GREEN, BLUE, RED, GRAY, L
 from mb_theme import TEXT as INK
 
 # FOMC meeting dates (second day, when the decision is announced). From
-# federalreserve.gov/monetarypolicy/fomccalendars.htm, checked 2026-10-25. Add the next
-# year's dates when the Fed publishes them; after the last date the page links to the calendar.
+# federalreserve.gov/monetarypolicy/fomccalendars.htm; 2026 checked 2026-10-25, 2027 added
+# 2026-12-04 (page last updated 2026-11-18; 2027's last meeting is in November, and the Fed
+# lists a two-day meeting on January 25-26, 2028). Add the next year's dates when the Fed
+# publishes them; after the last date the page links to the calendar.
 FOMC_DECISIONS = ["2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29",
-                  "2026-09-16", "2026-10-28", "2026-12-09"]
+                  "2026-09-16", "2026-10-28", "2026-12-09",
+                  "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28",
+                  "2027-09-15", "2027-10-27", "2027-11-17"]
+# Meetings with a Summary of Economic Projections (the calendar's asterisks). As of 2026-12-04
+# the Fed had not yet marked 2027's; add them when it does.
 SEP_MEETINGS = {"2026-03-18", "2026-06-17", "2026-09-16", "2026-12-09"}
 
 FRED_URL = "https://fred.stlouisfed.org/series/{}"

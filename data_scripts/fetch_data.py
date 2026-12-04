@@ -6,12 +6,18 @@ Action run it) to refresh the data.
 
     python site/data_scripts/fetch_data.py            # all series
     python site/data_scripts/fetch_data.py GDP UNRATE  # just these
+    python site/data_scripts/fetch_data.py --dashboard # just the Economy Dashboard's series
 
 Uses the official FRED API, which needs a free key in the FRED_API_KEY environment
 variable (GitHub Actions: a repository secret). The API also returns each series'
 metadata (title, units, frequency, seasonal adjustment, last updated), saved to
 _manifest.json so charts can label themselves. Without a key, the script falls back
 to FRED's no-key CSV download and saves data only.
+
+--dashboard fetches only the series the dashboard uses: every quoted ID in dashboard.qmd and
+dashboard/dash_data.py that is also listed in series.yaml (so a new dashboard series must be
+added to series.yaml too). The public repository's daily Action uses it
+(.github/workflows/dashboard.yml).
 """
 
 from __future__ import annotations
@@ -19,6 +25,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -96,9 +103,33 @@ def fetch_with_csv(series_id: str) -> tuple[pd.DataFrame, dict]:
     return df.dropna(), {}
 
 
+def dashboard_series(registry: list[str]) -> list[str]:
+    """The series IDs quoted in the dashboard's page and data module, in registry order."""
+    site = HERE.parent
+    text = "".join((site / f).read_text(encoding="utf-8")
+                   for f in ["dashboard.qmd", "dashboard/dash_data.py"])
+    quoted = set(re.findall(r"[\"']([A-Z][A-Z0-9_]{2,})[\"']", text))
+    return [s for s in registry if s in quoted]
+
+
+def fetch(series_id: str, api_key: str | None, tries: int = 3) -> tuple[pd.DataFrame, dict]:
+    """Fetch one series, retrying a failed request after a pause (FRED has brief outages)."""
+    for attempt in range(1, tries + 1):
+        try:
+            return fetch_with_api(series_id, api_key) if api_key else fetch_with_csv(series_id)
+        except Exception:
+            if attempt == tries:
+                raise
+            time.sleep(10 * attempt)
+
+
 def main(requested: list[str]) -> None:
     registry = yaml.safe_load((HERE / "series.yaml").read_text(encoding="utf-8"))
-    series_ids = requested or list(registry["fred"])
+    if requested == ["--dashboard"]:
+        series_ids = dashboard_series(list(registry["fred"]))
+        print(f"Dashboard: {len(series_ids)} series.")
+    else:
+        series_ids = requested or list(registry["fred"])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     api_key = get_api_key()
@@ -113,10 +144,7 @@ def main(requested: list[str]) -> None:
 
     for series_id in series_ids:
         try:
-            if api_key:
-                df, metadata = fetch_with_api(series_id, api_key)
-            else:
-                df, metadata = fetch_with_csv(series_id)
+            df, metadata = fetch(series_id, api_key)
         except Exception as exc:  # keep going; report at the end
             failures.append(f"{series_id}: {exc}")
             continue

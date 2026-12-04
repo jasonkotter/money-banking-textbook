@@ -65,7 +65,7 @@ out.append(f"""
     </div>
   </div>
 </header>
-<p class="asof">Data from FRED and the sources linked below, as of the last rebuild on
+<p class="asof">Data from FRED and the sources linked below, updated every morning; last updated
 {built.strftime('%B')} {built.day}, {built.year}. Each tile shows the latest release, its date, the
 change from a year earlier, and the past five years.</p>
 """)
@@ -395,8 +395,8 @@ questions together, and the same reading can argue for different actions dependi
 happening. Read the tiles as evidence, then ask which risk looks larger: inflation that stays above
 target, or a labor market that weakens. <a href="chapters/appC-reading-the-economy.html">Appendix C</a>
 explains every indicator, where it comes from, and how it can mislead.</p>
-<p class="foot-small">Built from cached FRED data (Federal Reserve Bank of St. Louis) and refreshed when
-the book is rebuilt. Underlying sources: BEA, BLS, Census Bureau, U.S. Treasury, Federal Reserve Board,
+<p class="foot-small">Built from FRED data (Federal Reserve Bank of St. Louis), downloaded fresh every
+morning. Underlying sources: BEA, BLS, Census Bureau, U.S. Treasury, Federal Reserve Board,
 the Federal Reserve Banks of Atlanta, Chicago, Cleveland, Dallas, and New York, the University of Michigan,
 Freddie Mac, ICE Data Indices, Moody's, S&amp;P Dow Jones Indices, and Cboe. Some series are licensed to
 FRED for limited history; follow each link for its terms. This product uses the FRED&reg; API but is not

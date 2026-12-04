@@ -507,7 +507,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
       no range slider. The original settings come back when the chart widens again.
 
-   5. Printing: charts redraw at the printed width without range buttons (print styles in styles.scss). */
+   5. Printing: charts redraw at the printed width without range buttons (print styles in styles.scss).
+
+   6. The right-hand table of contents gets "End of chapter" and "Questions for reflection" links. */
 
 (function () {
 
@@ -1056,6 +1058,58 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     });
 
   }
+
+
+
+  /* ---- Table of contents: end-of-chapter links ----------------------------------- */
+
+  /* The end-of-chapter sections sit inside one .chapter-end block, and Quarto leaves headings
+
+     inside a block out of the right-hand table of contents. Add two links to the end of it:
+
+     "End of chapter" (the top of the band) and "Questions for reflection". This runs as soon
+
+     as the script loads, before Quarto's own DOMContentLoaded code collects the links for its
+
+     scroll highlighting, so the new links highlight like the rest. */
+
+  function tocEndLinks() {
+
+    var list = document.querySelector("#TOC > ul");
+
+    var end = document.querySelector("main .chapter-end");
+
+    if (!list || !end) return;
+
+    if (!end.id) end.id = "end-of-chapter";
+
+    function add(id, text) {
+
+      var li = document.createElement("li"), a = document.createElement("a");
+
+      a.href = "#" + id;
+
+      a.id = "toc-" + id;
+
+      a.className = "nav-link";
+
+      a.setAttribute("data-scroll-target", "#" + id);
+
+      a.textContent = text;
+
+      li.appendChild(a);
+
+      list.appendChild(li);
+
+    }
+
+    add(end.id, "End of chapter");
+
+    if (document.getElementById("questions-for-reflection")) add("questions-for-reflection", "Questions for reflection");
+
+  }
+
+  tocEndLinks();
 
 
 
